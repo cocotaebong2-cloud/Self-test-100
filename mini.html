@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>1분 마음 성향 미니 테스트 · 금동이마음검사</title>
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --surface-2: #F2ECE1;
+    --ink: #221E1A;
+    --muted: #70665C;
+    --line: #E5DDD0;
+    --accent: #2E6F5E;
+    --accent-soft: #E5F1ED;
+    --warm: #D96B43;
+    --warm-soft: #FCECE6;
+    --shadow: 0 8px 24px rgba(34, 30, 26, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161513; --surface: #201E1B; --surface-2: #2A2723;
+      --ink: #F2ECE4; --muted: #A89E92; --line: #34302B;
+      --accent: #52A890; --accent-soft: #1E352E;
+      --warm: #E8825C; --warm-soft: #3B251E;
+      --shadow: 0 10px 28px rgba(0,0,0,0.32);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 20px; padding: 22px 18px; box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .pill {
+    display: inline-block; font-size: 12px; font-weight: 700;
+    color: var(--accent); background: var(--accent-soft);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+  }
+  h1, h2 { margin: 0 0 8px; letter-spacing: -0.02em; }
+  h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+  .sub { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+  .btn {
+    display: block; width: 100%; border: 0; border-radius: 14px;
+    padding: 14px 16px; font-size: 15px; font-weight: 700; cursor: pointer;
+    text-align: center; text-decoration: none;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-warm { background: var(--warm); color: #fff; }
+  .btn-ghost { background: var(--surface-2); color: var(--ink); margin-top: 10px; }
+  .progress-bar {
+    height: 8px; background: var(--surface-2); border-radius: 999px;
+    overflow: hidden; margin-bottom: 14px;
+  }
+  .progress-fill { height: 100%; background: var(--accent); transition: width 0.2s; }
+  .opt-btn {
+    display: block; width: 100%; text-align: left;
+    background: var(--surface-2); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px 16px; font-size: 15px; font-weight: 500;
+    cursor: pointer; margin-bottom: 10px;
+  }
+  .opt-btn:active { transform: scale(0.99); border-color: var(--accent); }
+  .result-img {
+    width: 100%; border-radius: 16px; border: 1px solid var(--line);
+    display: block; margin: 12px 0;
+  }
+  .cta-box {
+    background: var(--warm-soft); border: 1px solid var(--warm);
+    border-radius: 16px; padding: 16px; margin-top: 14px;
+  }
+  .cta-box h3 { margin: 0 0 6px; font-size: 16px; color: var(--warm); }
+  .cta-box p { margin: 0 0 12px; font-size: 13.5px; color: var(--ink); }
+  input[type="text"] {
+    width: 100%; padding: 12px 14px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--surface-2);
+    color: var(--ink); font-size: 15px; margin-bottom: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+// ★ 배포 시 아래 주소를 100문항 종합판 URL로 바꿔 주세요 (같은 폴더면 그대로 두셔도 됩니다)
+const FULL_TEST_URL = "./index.html";
+// ★ SNS 계정 링크 (인스타/스레드 프로필 등, 비워 두면 버튼 숨김)
+const SNS_PROFILE_URL = "";
+
+const MINI_QUESTIONS = [
+  { text: "갑자기 주말 하루가 텅 비었을 때, 더 끌리는 쪽은?", a: { label: "무계획으로 낯선 동네나 핫플 탐방하기", k: { NS: 2, E: 1 } }, b: { label: "집에서 밀린 영상 보며 혼자 푹 쉬기", k: { HA: 1, E: -2 } } },
+  { text: "친구가 '나 요즘 너무 우울해'라고 톡을 보냈을 때 첫 반응은?", a: { label: "'무슨 일인데? ㅠㅠ' 감정부터 공감한다", k: { RD: 2, F: 2 } }, b: { label: "'왜? 무슨 문제 생겼어?' 이유부터 묻는다", k: { SD: 1, F: -2 } } },
+  { text: "새로운 보드게임이나 앱을 시작할 때 내 스타일은?", a: { label: "설명서 대충 넘기고 일단 눌러보며 익힌다", k: { NS: 2 } }, b: { label: "규칙을 먼저 꼼꼼히 읽고 시작해야 안심된다", k: { HA: 2 } } },
+  { text: "내가 '이 사람 진짜 날 아끼는구나' 느끼는 순간 1순위는?", a: { label: "'고마워, 네가 최고야' 진심 어린 말을 해줄 때", k: { LL_WORD: 2 } }, b: { label: "바쁠 때 말없이 옆에서 내 일을 거들어 줄 때", k: { LL_ACT: 2 } } },
+  { text: "여럿이 여행 갈 때 나는 주로 어떤 포지션?", a: { label: "시간별 동선·맛집 리스트를 미리 정리하는 편", k: { HA: 1, J: 2 } }, b: { label: "큰 틀만 정하고 현지 분위기 따라 움직이는 편", k: { NS: 1, J: -2 } } },
+  { text: "기분이 확 가라앉고 지친 날, 나를 가장 빨리 회복시키는 건?", a: { label: "휴대폰 내려놓고 좋아하는 사람과 나란히 시간 보내기", k: { LL_TIME: 2 } }, b: { label: "나를 떠올리며 챙겨 온 작은 간식이나 깜짝 선물", k: { LL_GIFT: 2 } } },
+  { text: "어려운 목표에 부딪혔을 때 나는?", a: { label: "오기가 생겨서 내 힘으로 풀릴 때까지 붙잡는다", k: { SD: 2 } }, b: { label: "굳이 스트레스받기보다 다른 쉬운 길을 찾는다", k: { SD: -1, NS: 1 } } },
+  { text: "모임에서 어색한 침묵이 흐르면?", a: { label: "못 참고 내가 먼저 농담이나 화제를 던진다", k: { E: 2, RD: 1 } }, b: { label: "조용히 물 마시며 누군가 말 꺼내길 기다린다", k: { E: -2 } } },
+  { text: "가까운 사람과 반갑게 인사하거나 위로할 때?", a: { label: "어깨 토닥이거나 하이파이브·가벼운 포옹이 편하다", k: { LL_TOUCH: 2 } }, b: { label: "스킨십보다 따뜻한 말이나 같이 밥 먹는 게 좋다", k: { LL_WORD: 1, LL_TIME: 1 } } },
+  { text: "선택을 내릴 때 나에게 더 중요한 기준은?", a: { label: "내 기준에 맞는지, 논리적으로 타당한지", k: { F: -2, SD: 1 } }, b: { label: "주변 분위기가 상하지 않고 모두가 편한지", k: { F: 2, RD: 1 } } },
+  { text: "평소 걱정이 올라오는 스타일은?", a: { label: "별일 아닌 실수도 '큰일 났나?' 하며 오래 곱씹는다", k: { HA: 2 } }, b: { label: "일단 저지르고 수습은 그때 가서 생각한다", k: { HA: -2, NS: 1 } } },
+  { text: "누군가 내 생일이나 기념일을 챙겨줄 때 가장 감동받는 건?", a: { label: "내 취향을 기억하고 골라 온 작은 선물", k: { LL_GIFT: 2 } }, b: { label: "바쁜 와중에도 온전히 나만을 위해 비워 준 시간", k: { LL_TIME: 2 } } }
+];
+
+const TYPES = {
+  explorer: {
+    badge: "🔥 불꽃 탐험가형",
+    sub: "호기심 만렙 · 일단 부딪쳐 보는 직진 에너지",
+    desc: "새로운 자극과 변화를 즐기며, 갇힌 규칙보다 자유로운 선택권이 주어질 때 가장 빛나는 기질이에요. 주변에 활기를 불어넣는 타입!"
+  },
+  lighthouse: {
+    badge: "🗼 단단한 등대형",
+    sub: "신중함 · 끝까지 책임을 다하는 안정의 아이콘",
+    desc: "돌다리도 두드려 보는 치밀함과 흔들리지 않는 기준을 가졌어요. 겉으로 티를 안 내도 속으로 생각을 깊게 정리하는 믿음직한 타입!"
+  },
+  empath: {
+    badge: "🌷 따뜻한 공감러형",
+    sub: "감수성 100% · 사람 마음을 읽는 다정한 레이더",
+    desc: "상대의 표정과 말투를 섬세하게 캐치하고 진심으로 공감해 주는 사람이에요. 칭찬과 따뜻한 말 한마디에 폭발적인 힘을 냅니다."
+  },
+  strategist: {
+    badge: "🧭 치밀한 전략가형",
+    sub: "독립적 · 핵심을 짚어내는 명쾌한 해결사",
+    desc: "감정에 휩쓸리기보다 원인과 본질을 빠르게 파악해요. 자기 주도성이 뚜렷해서 이유만 납득되면 누구보다 추진력이 좋습니다."
+  }
+};
+
+const LOVE_NAMES = {
+  LL_WORD: "💬 인정하는 말",
+  LL_TIME: "🕰️ 함께하는 시간",
+  LL_GIFT: "🎁 기억이 담긴 선물",
+  LL_ACT: "🤝 실질적 도움의 손길",
+  LL_TOUCH: "🫂 따뜻한 스킨십"
+};
+
+let step = "intro";
+let nickname = "";
+let idx = 0;
+let scores = { NS:0, HA:0, RD:0, SD:0, E:0, F:0, J:0, LL_WORD:0, LL_TIME:0, LL_GIFT:0, LL_ACT:0, LL_TOUCH:0 };
+
+function pickResult() {
+  let typeKey = "empath";
+  if (scores.NS >= 2 && scores.HA <= 1) typeKey = "explorer";
+  else if (scores.HA >= 2 && scores.SD >= 0) typeKey = "lighthouse";
+  else if (scores.F >= 1 || scores.RD >= 2) typeKey = "empath";
+  else typeKey = "strategist";
+
+  const ll = ["LL_WORD","LL_TIME","LL_GIFT","LL_ACT","LL_TOUCH"]
+    .map((k) => ({ k, v: scores[k] }))
+    .sort((a, b) => b.v - a.v)[0].k;
+
+  return { type: TYPES[typeKey], love: LOVE_NAMES[ll] };
+}
+
+function drawMiniCard(name, res) {
+  const c = document.createElement("canvas");
+  c.width = 900; c.height = 1120;
+  const ctx = c.getContext("2d");
+
+  ctx.fillStyle = "#FAF7F2";
+  ctx.fillRect(0, 0, 900, 1120);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.strokeStyle = "#E5DDD0";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(40, 40, 820, 1040, 32);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = "#E5F1ED";
+  ctx.beginPath();
+  ctx.roundRect(80, 85, 360, 44, 22);
+  ctx.fill();
+  ctx.fillStyle = "#2E6F5E";
+  ctx.font = "bold 22px sans-serif";
+  ctx.fillText("🧩 1분 마음 성향 미니 테스트", 104, 115);
+
+  ctx.fillStyle = "#221E1A";
+  ctx.font = "bold 40px sans-serif";
+  ctx.fillText(`${name}님의 성향 카드`, 80, 195);
+
+  ctx.fillStyle = "#2E6F5E";
+  ctx.font = "bold 52px sans-serif";
+  ctx.fillText(res.type.badge, 80, 290);
+
+  ctx.fillStyle = "#70665C";
+  ctx.font = "25px sans-serif";
+  ctx.fillText(res.type.sub, 80, 345);
+
+  ctx.fillStyle = "#F2ECE1";
+  ctx.beginPath();
+  ctx.roundRect(80, 395, 740, 290, 24);
+  ctx.fill();
+
+  ctx.fillStyle = "#221E1A";
+  ctx.font = "26px sans-serif";
+  let cy = 460;
+  let line = "";
+  for (const ch of res.type.desc) {
+    if (ctx.measureText(line + ch).width > 660) {
+      ctx.fillText(line, 120, cy);
+      line = ch; cy += 42;
+    } else line += ch;
+  }
+  if (line) ctx.fillText(line, 120, cy);
+
+  ctx.fillStyle = "#FCECE6";
+  ctx.beginPath();
+  ctx.roundRect(80, 720, 740, 150, 24);
+  ctx.fill();
+  ctx.fillStyle = "#D96B43";
+  ctx.font = "bold 23px sans-serif";
+  ctx.fillText("💗 내가 가장 사랑받는다고 느끼는 방식", 120, 775);
+  ctx.fillStyle = "#221E1A";
+  ctx.font = "bold 36px sans-serif";
+  ctx.fillText(res.love, 120, 835);
+
+  ctx.fillStyle = "#70665C";
+  ctx.font = "21px sans-serif";
+  ctx.fillText("👉 더 깊은 TCI 기질·MBTI·불안/우울 분석은 '금동이마음검사 종합판'에서!", 80, 995);
+
+  return c.toDataURL("image/png");
+}
+
+function render() {
+  const root = document.getElementById("app");
+  root.innerHTML = "";
+
+  if (step === "intro") {
+    root.innerHTML = `
+      <div class="card">
+        <span class="pill">1분 컷 · 무료 성향 테스트</span>
+        <h1>나는 어떤 마음 타입일까?</h1>
+        <p class="sub">12문항만 빠르게 답하면 내 핵심 기질과 '사랑의 언어' 결과 카드를 바로 만들어 드려요.</p>
+        <input id="nameInput" type="text" placeholder="이름 또는 별명 (예: 민수)" value="${nickname}" />
+        <button class="btn btn-primary" id="startBtn">테스트 시작하기 →</button>
+      </div>
+    `;
+    document.getElementById("startBtn").onclick = () => {
+      nickname = document.getElementById("nameInput").value.trim() || "나";
+      step = "quiz"; idx = 0; render();
+    };
+    return;
+  }
+
+  if (step === "quiz") {
+    const q = MINI_QUESTIONS[idx];
+    const pct = Math.round(((idx + 1) / MINI_QUESTIONS.length) * 100);
+    root.innerHTML = `
+      <div class="card">
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <p class="sub" style="margin-bottom:8px;">Q${idx + 1} / ${MINI_QUESTIONS.length}</p>
+        <h2>${q.text}</h2>
+        <button class="opt-btn" id="optA">A. ${q.a.label}</button>
+        <button class="opt-btn" id="optB">B. ${q.b.label}</button>
+      </div>
+    `;
+    const choose = (kObj) => {
+      Object.entries(kObj).forEach(([k, v]) => { scores[k] = (scores[k] || 0) + v; });
+      if (idx < MINI_QUESTIONS.length - 1) { idx += 1; render(); }
+      else { step = "result"; render(); }
+    };
+    document.getElementById("optA").onclick = () => choose(q.a.k);
+    document.getElementById("optB").onclick = () => choose(q.b.k);
+    return;
+  }
+
+  const res = pickResult();
+  const imgUrl = drawMiniCard(nickname, res);
+  root.innerHTML = `
+    <div class="card">
+      <span class="pill">테스트 완료 · SNS 공유용</span>
+      <h2>${nickname}님의 결과 카드</h2>
+      <p class="sub">아래 이미지를 저장해서 인스타 스토리·스레드·단톡방에 공유해 보세요!</p>
+      <img class="result-img" src="${imgUrl}" alt="결과 카드" />
+      <a class="btn btn-primary" href="${imgUrl}" download="마음성향_${nickname}.png">📥 결과 카드 이미지 저장하기</a>
+      <button class="btn btn-ghost" id="retryBtn">다시 테스트하기</button>
+      <div class="cta-box">
+        <h3>🔍 내 마음, 더 깊고 정확하게 알고 싶다면?</h3>
+        <p>TCI 기질·성격 6대 지표, MBTI, 5가지 사랑의 언어, STAI 불안·우울척도까지 <strong>100문항 학술 종합판</strong>으로 내 마음 리포트를 받아보세요.</p>
+        <a class="btn btn-warm" href="${FULL_TEST_URL}">100문항 종합판 하러 가기 →</a>
+      </div>
+      ${SNS_PROFILE_URL ? `<a class="btn btn-ghost" href="${SNS_PROFILE_URL}" target="_blank">✨ 만든 사람 SNS 팔로우하기</a>` : ""}
+    </div>
+  `;
+  document.getElementById("retryBtn").onclick = () => {
+    Object.keys(scores).forEach((k) => scores[k] = 0);
+    step = "intro"; render();
+  };
+}
+render();
+</script>
+</body>
+</html>

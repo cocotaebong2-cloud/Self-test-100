@@ -1,0 +1,1949 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>심리상담 pre-test 100 · 마음검사</title>
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --surface-2: #F2ECE1;
+    --ink: #221E1A;
+    --muted: #70665C;
+    --line: #E5DDD0;
+    --accent: #2E6F5E;
+    --accent-soft: #E5F1ED;
+    --warm: #D96B43;
+    --warm-soft: #FCECE6;
+    --amber: #C98620;
+    --amber-soft: #FDF3DF;
+    --indigo: #4B5D8C;
+    --indigo-soft: #EAEEF7;
+    --shadow: 0 8px 24px rgba(34, 30, 26, 0.06);
+    --radius: 18px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161513;
+      --surface: #201E1B;
+      --surface-2: #2A2723;
+      --ink: #F2ECE4;
+      --muted: #A89E92;
+      --line: #34302B;
+      --accent: #52A890;
+      --accent-soft: #1E352E;
+      --warm: #E8825C;
+      --warm-soft: #3B251E;
+      --amber: #E4A847;
+      --amber-soft: #382D1B;
+      --indigo: #889CD0;
+      --indigo-soft: #232A3C;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
+    min-width: 0;
+  }
+  header.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    font-family: Hahmlet, serif;
+    font-size: 20px;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+  .brand p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .role-pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+    min-width: 0;
+    padding-bottom: 2px;
+  }
+  .tab-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+    min-width: 0;
+  }
+  .card-title {
+    font-family: Hahmlet, serif;
+    font-size: 19px;
+    margin: 0 0 6px;
+  }
+  .sub {
+    color: var(--muted);
+    font-size: 13.5px;
+    margin: 0 0 16px;
+  }
+  .field { margin-bottom: 14px; }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  input[type="text"], textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+  }
+  textarea { resize: vertical; min-height: 72px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 18px;
+    border-radius: 13px;
+    border: none;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--accent); color: #fff; width: 100%; }
+  .btn-warm { background: var(--warm); color: #fff; }
+  .btn-ghost { background: var(--surface-2); color: var(--ink); }
+  .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 10px; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .progress-wrap { margin-bottom: 16px; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-family: "JetBrains Mono", monospace;
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+  .q-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--warm-soft);
+    color: var(--warm);
+    margin-bottom: 10px;
+  }
+  .q-text {
+    font-family: Hahmlet, serif;
+    font-size: 18px;
+    margin: 0 0 18px;
+    line-height: 1.5;
+  }
+  .likert { display: grid; gap: 8px; margin-bottom: 16px; }
+  .likert-btn {
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .likert-btn.selected {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .likert-num {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    opacity: 0.7;
+  }
+  .metric-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 12px 0; }
+  @media (min-width: 600px) {
+    .metric-grid.two { grid-template-columns: 1fr 1fr; }
+  }
+  .metric-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px;
+  }
+  .metric-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .metric-score {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    color: var(--accent);
+  }
+  .bar-track {
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+  .bar-fill.warm { background: var(--warm); }
+  .bar-fill.amber { background: var(--amber); }
+  .bar-fill.indigo { background: var(--indigo); }
+  .metric-desc { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .mbti-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .counsel-box {
+    background: var(--surface-2);
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 12px;
+    font-size: 13.8px;
+  }
+  .counsel-box h4 { margin: 0 0 6px; font-size: 14px; color: var(--accent); }
+  .counsel-box p { margin: 0 0 8px; }
+  .counsel-box p:last-child { margin-bottom: 0; }
+  .sub-item {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 10px;
+    background: var(--bg);
+    cursor: pointer;
+  }
+  .sub-item.active { border-color: var(--accent); background: var(--accent-soft); }
+  .sub-item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 14.5px;
+  }
+  .status-dot {
+    font-size: 11.5px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--amber-soft);
+    color: var(--amber);
+    font-weight: 700;
+  }
+  .status-dot.done { background: var(--accent-soft); color: var(--accent); }
+  .code-box {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    background: var(--surface-2);
+    padding: 10px 12px;
+    border-radius: 10px;
+    word-break: break-all;
+    margin: 8px 0;
+    user-select: all;
+    -webkit-user-select: all;
+  }
+  .notice {
+    font-size: 12.5px;
+    color: var(--muted);
+    background: var(--surface-2);
+    padding: 11px 13px;
+    border-radius: 12px;
+    margin-top: 10px;
+  }
+  .hidden { display: none !important; }
+
+  .report-card { border: 1.5px solid var(--accent); }
+  .report-body {
+    white-space: pre-wrap;
+    font-size: 13.2px;
+    line-height: 1.72;
+    background: var(--surface-2);
+    padding: 15px;
+    border-radius: 14px;
+    margin-top: 10px;
+    max-height: 560px;
+    overflow: auto;
+    word-break: keep-all;
+  }
+  .report-area {
+    min-height: 300px;
+    font-size: 12.8px;
+    line-height: 1.62;
+    white-space: pre-wrap;
+  }
+  .sub-item-head span:first-child { min-width: 0; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">🧩</div>
+      <div>
+        <h1>심리상담 pre-test 100 <span style="font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px;vertical-align:middle;">종합판 · 100문항</span></h1>
+        <p>TCI 기질·성격 · MBTI · 5가지 사랑의 언어 · STAI &amp; 우울</p>
+      </div>
+    </div>
+    <span class="role-pill" id="rolePill">불러오는 중</span>
+  </header>
+
+  <nav class="tabs hidden" id="ownerTabs">
+    <button class="tab-btn active" data-view="admin">내 화면(어드민)</button>
+    <button class="tab-btn" data-view="test">검사지 풀기</button>
+  </nav>
+
+  <main id="appRoot"></main>
+</div>
+
+<script>
+const QUESTIONS = [
+  { id: 1, pair: "ns", dir: 1, text: "새로운 보드게임이나 앱을 접하면 설명서를 다 읽기 전에 일단 눌러보며 익히는 편이다.", dim: { NS: 1, O: 0.5 } },
+  { id: 2, text: "누군가 내 노력이나 작은 성취를 말로 콕 집어 칭찬해 주면, 어떤 선물보다 오래 기억에 남고 힘이 난다.", dim: { LL_WORD: 1 } },
+  { id: 3, pair: "ei", dir: -1, text: "여럿이 모여 어울리고 나면 방에서 혼자 조용히 쉬는 시간이 꼭 필요하다.", dim: { EI: -1, E: -1 } },
+  { id: 4, pair: "stai_s", dir: 1, text: "요즘 머릿속에서 사소한 걱정들이 쉽게 떠나지 않고 맴도는 편이다.", dim: { STAI_S: 1 } },
+  { id: 5, pair: "ha", dir: 1, text: "처음 가보는 식당이나 여행지에 갈 때는 후기와 동선을 미리 꼼꼼히 확인한다.", dim: { HA: 1, JP: 0.4 } },
+  { id: 6, text: "친구가 속상한 일을 털어놓으면 위로보다 먼저 상황이 왜 그렇게 됐는지 짚어주는 편이다.", dim: { TF: 1 } },
+  { id: 7, pair: "dep", dir: 1, text: "최근 2주 동안 아침에 눈을 뜨는 것 자체가 버겁고 하루가 길게 느껴졌다.", dim: { DEP: 1, DEP_SOM: 1 } },
+  { id: 8, text: "서로 다른 일을 하지 않고 휴대폰도 내려놓은 채 나만을 위해 온전히 시간을 내어 함께 이야기 나눌 때 가장 소중함을 느낀다.", dim: { LL_TIME: 1 } },
+  { id: 9, text: "주변 사람의 말투나 표정이 평소보다 조금만 차가워도 하루 종일 신경이 쓰인다.", dim: { RD: 1, STAI_T: 0.4 } },
+  { id: 10, text: "비유나 추상적인 설명보다 구체적인 예시와 정확한 숫자로 들을 때 이해가 빠르다.", dim: { SN: -1, O: -0.5 } },
+  { id: 11, text: "내가 겪는 크고 작은 문제들이 결국 내 부족함이나 잘못 때문이라는 생각이 자주 든다.", dim: { DEP: 1, DEP_COG: 1 } },
+  { id: 12, text: "퍼즐이나 어려운 문제에서 막히면 힌트를 바로 보기보다 내 힘으로 풀릴 때까지 붙잡아 본다.", dim: { PS: 1, C: 0.7 } },
+  { id: 13, text: "크고 비싼 것이 아니더라도 누군가 나를 떠올리며 챙겨 온 작은 간식이나 깜짝 선물에서 큰 애정을 느낀다.", dim: { LL_GIFT: 1 } },
+  { id: 14, text: "해야 할 일이나 과제가 생기면 마감 직전에 몰아서 하기보다 며칠 전에 미리 끝내 둔다.", dim: { JP: 1, C: 0.8 } },
+  { id: 15, pair: "stai_t", dir: 1, text: "평소 별일 아닌 실수에도 '내가 큰 잘못을 했나' 하고 오래 곱씹는 편이다.", dim: { STAI_T: 1, HA: 0.5 } },
+  { id: 16, text: "일이 잘 안 풀릴 때는 내 선택보다 주변 상황이나 운이 나빴다고 여길 때가 많다.", dim: { SD: -1 } },
+  { id: 17, text: "여럿이 정하는 자리에서 내 의견이 채택되지 않아도 분위기상 좋다면 흔쾌히 따른다.", dim: { CO: 1, A: 0.8 } },
+  { id: 18, pair: "ns", dir: -1, text: "이미 익숙하고 편한 방식이 있다면 굳이 새로운 방법을 시도하고 싶지 않다.", dim: { NS: -1, O: -0.6 } },
+  { id: 19, text: "말로만 걱정해 주기보다 내가 힘들거나 바쁠 때 옆에서 실제 일을 조용히 거들어 줄 때 마음이 확 놓인다.", dim: { LL_ACT: 1 } },
+  { id: 20, text: "요즘 들어 소소한 일상이나 취미에서 나름의 재미와 활력을 잘 느끼는 편이다.", dim: { DEP: -1, DEP_AN: -1 } },
+  { id: 21, pair: "stai_s", dir: -1, text: "요즘 전반적인 마음 상태가 크게 흔들리지 않고 비교적 차분하다고 느낀다.", dim: { STAI_S: -1 } },
+  { id: 22, text: "처음 만난 사람과도 몇 마디 나누다 보면 금세 분위기가 풀리고 대화가 이어진다.", dim: { EI: 1, E: 1 } },
+  { id: 23, text: "결과가 확실치 않더라도 재미있어 보이면 일단 부딪쳐 보는 편이다.", dim: { HA: -1, NS: 0.5 } },
+  { id: 24, text: "최근 별다른 움직임이 없었는데도 가슴이 두근거리거나 호흡이 얕아진 느낌이 들 때가 있다.", dim: { STAI_S: 1 } },
+  { id: 25, text: "반가울 때 어깨를 툭 치거나 가볍게 안아주고 하이파이브를 나누는 등 자연스러운 신체적 접촉이 친밀감을 크게 높여준다.", dim: { LL_TOUCH: 1 } },
+  { id: 26, text: "무언가를 결정할 때 논리적으로 옳은 것만큼이나 상대방 기분이 상하지 않을지를 살핀다.", dim: { TF: -1, A: 0.7 } },
+  { id: 27, text: "영화를 보거나 산책할 때 '만약 다른 선택을 했다면 어땠을까?' 하고 상상을 자주 펼친다.", dim: { SN: 1, O: 0.8 } },
+  { id: 28, text: "주말에 별다른 계획 없이 발길 닿는 대로 낯선 동네나 장소를 구경하는 것이 즐겁다.", dim: { NS: 1, JP: -0.6 } },
+  { id: 29, text: "한 가지 일에 오래 매달리면 금방 지루해져서 다른 일로 눈을 돌리게 된다.", dim: { PS: -1, C: -0.6 } },
+  { id: 30, text: "평소 즐겨 보던 영상이나 게임, 취미 활동에 요즘은 좀처럼 손이 가지 않는다.", dim: { DEP: 1, DEP_AN: 1 } },
+  { id: 31, text: "나에게 마음을 표현할 때는 눈치로 알아주길 바라기보다 '고맙다', '네가 자랑스러워'처럼 분명한 말로 들을 때 가장 진심이 와닿는다.", dim: { LL_WORD: 1 } },
+  { id: 32, text: "다른 사람들이 나를 어떻게 볼지 크게 의식하지 않고 내 방식대로 지낸다.", dim: { RD: -1 } },
+  { id: 33, text: "여행 일정은 큰 틀만 정해두고, 현지에서 그날 기분에 따라 움직이는 편이 편하다.", dim: { JP: -1 } },
+  { id: 34, text: "예상치 못한 돌발 상황이 생겨도 크게 당황하지 않고 차분하게 넘기는 편이다.", dim: { STAI_T: -1, SD: 0.4 } },
+  { id: 35, text: "문제가 꼬였을 때 남에게 기대기보다 내가 당장 바꿀 수 있는 부분부터 찾는다.", dim: { SD: 1, C: 0.5 } },
+  { id: 36, text: "사소한 메뉴 고르기나 일정 정하기조차 머리가 잘 안 돌아가서 결정을 미루게 된다.", dim: { DEP: 1, DEP_COG: 1 } },
+  { id: 37, text: "특별한 이벤트가 없더라도 좋아하는 사람과 나란히 앉아 산책하거나 같은 취미를 함께 즐기는 시간이 내게는 최고의 위로다.", dim: { LL_TIME: 1 } },
+  { id: 38, text: "내 생각과 다른 결정을 내려야 할 때는 분위기가 어색해져도 내 입장을 분명히 말한다.", dim: { CO: -1, A: -0.5 } },
+  { id: 39, text: "조금이라도 다치거나 위험할 수 있는 활동은 되도록 피하고 안전한 쪽을 택한다.", dim: { HA: 1 } },
+  { id: 40, text: "최근 잠들기까지 시간이 오래 걸리거나 자다가 자주 깨서 아침에 개운하지 않았다.", dim: { DEP: 1, DEP_SOM: 1 } },
+  { id: 41, text: "단체 채팅방에서 활발히 말하기보다 주로 읽기만 하거나 필요한 말만 짧게 남긴다.", dim: { EI: -1, E: -0.8 } },
+  { id: 42, text: "매일 똑같은 메뉴나 반복되는 일상이 이어지면 금방 답답해져 변화를 찾게 된다.", dim: { NS: 1 } },
+  { id: 43, text: "최근 해야 할 일들이 머릿속에 겹치면서 가슴이 답답하거나 초조할 때가 잦다.", dim: { STAI_S: 1 } },
+  { id: 44, text: "생일이나 기념일, 혹은 평범한 날에 누군가 내 취향을 기억하고 준비한 물건을 건네줄 때 '내가 기억되고 있구나' 하고 감동한다.", dim: { LL_GIFT: 1 } },
+  { id: 45, text: "현실적인 세부 조건을 따지기 전에 '이런 아이디어 어떨까?' 하고 큰 그림부터 그린다.", dim: { SN: 1, O: 0.7 } },
+  { id: 46, text: "누군가 고민 상담을 해오면 빈말로 달래기보다 솔직하고 객관적인 피드백을 해준다.", dim: { TF: 1 } },
+  { id: 47, pair: "dep", dir: 1, text: "최근 2주 동안 특별한 이유 없이 기분이 가라앉고 웃을 일이 별로 없었다.", dim: { DEP: 1, DEP_EMO: 1 } },
+  { id: 48, text: "주변에서 칭찬을 한마디 들으면 그날 하루 기분이 확 올라가고 더 잘하고 싶어진다.", dim: { RD: 1, A: 0.5 } },
+  { id: 49, text: "앞으로 다가올 시간이나 계획들을 생각하면 막연한 기대감이나 설렘이 느껴진다.", dim: { DEP: -1, DEP_EMO: -1 } },
+  { id: 50, text: "내가 해야 할 귀찮은 일이나 어려운 문제를 누군가 먼저 나서서 해결해 주거나 도와주면 '정말 나를 아끼는구나' 싶다.", dim: { LL_ACT: 1 } },
+  { id: 51, text: "남들이 중간에 그만두는 지루한 일도 내가 맡은 이상 끝까지 매듭을 짓는 편이다.", dim: { PS: 1, C: 0.8 } },
+  { id: 52, text: "책상 위나 파일, 일정표가 나만의 기준대로 정리되어 있어야 마음이 편하다.", dim: { JP: 1, C: 0.7 } },
+  { id: 53, text: "아직 일어나지 않은 안 좋은 일들을 미리 상상하며 긴장하곤 한다.", dim: { STAI_T: 1, HA: 0.5 } },
+  { id: 54, text: "해야 할 일이 쌓여 있어도 누군가 옆에서 챙겨주지 않으면 시작하기가 어렵다.", dim: { SD: -1, C: -0.5 } },
+  { id: 55, text: "친구나 주변 사람이 곤란해 보이면 내 시간이 조금 뺏기더라도 도와주려 한다.", dim: { CO: 1, A: 0.9 } },
+  { id: 56, text: "힘들고 지친 날에는 긴 조언보다 옆에 바짝 앉아 등을 토닥여 주거나 손을 잡아주는 것만으로도 큰 안정감을 얻는다.", dim: { LL_TOUCH: 1 } },
+  { id: 57, text: "충동적으로 물건을 사거나 즉흥적으로 약속을 잡는 일은 거의 없다.", dim: { NS: -1, JP: 0.4 } },
+  { id: 58, pair: "ha", dir: -1, text: "낯선 환경에 놓여도 '어떻게든 되겠지' 하며 금방 적응하는 편이다.", dim: { HA: -1 } },
+  { id: 59, text: "최근 식욕이 예전 같지 않거나 반대로 스트레스로 평소보다 지나치게 먹게 된다.", dim: { DEP: 1, DEP_SOM: 1 } },
+  { id: 60, text: "요즘 사소한 소리나 주변의 작은 변화에도 신경이 곤두서고 예민해진 느낌이다.", dim: { STAI_S: 1 } },
+  { id: 61, text: "중요한 일을 앞두고 있을 때 내가 충분히 잘 해낼 수 있을지 스스로에 대한 의심이 자꾸 든다.", dim: { STAI_T: 1 } },
+  { id: 62, text: "가까운 사람에게 날 선 말이나 무심한 비판을 들으면 다른 어떤 서운함보다 마음이 훨씬 깊고 오래 상한다.", dim: { LL_WORD: 1 } },
+  { id: 63, pair: "ei", dir: 1, text: "주말 내내 집에 혼자 있으면 오히려 몸이 축 처지고 누군가를 만나고 싶어진다.", dim: { EI: 1, E: 1 } },
+  { id: 64, text: "새로운 내용을 배울 때는 전체적인 의미보다 단계별 구체적 방법부터 알고 싶다.", dim: { SN: -1 } },
+  { id: 65, text: "상대가 논리적으로 틀린 말을 하더라도 당장 기분이 상할 것 같으면 굳이 짚지 않는다.", dim: { TF: -1, A: 0.6 } },
+  { id: 66, text: "마감이나 약속 시간이 코앞에 닥쳐야 비로소 집중력이 확 올라가는 편이다.", dim: { JP: -1 } },
+  { id: 67, text: "상대방이 나에게 실망했을까 봐 말 한마디를 고를 때도 조심스러워진다.", dim: { RD: 1, HA: 0.4 } },
+  { id: 68, text: "결과가 바로 눈에 보이지 않는 일에는 꾸준히 힘을 쏟기가 쉽지 않다.", dim: { PS: -1 } },
+  { id: 69, text: "약속 시간 중에 상대가 딴짓을 하거나 대화를 건성으로 들으면, 내가 뒷전으로 밀린 것 같아 유독 서운해진다.", dim: { LL_TIME: 1 } },
+  { id: 70, text: "내가 앞으로 무엇을 좋아하고 어떤 방향으로 가고 싶은지 비교적 분명하다.", dim: { SD: 1 } },
+  { id: 71, text: "모임에서 혼자 있거나 어색해 보이는 사람이 있으면 자연스럽게 먼저 말을 건넨다.", dim: { CO: 1, E: 0.4 } },
+  { id: 72, text: "남의 시선이나 평가가 신경 쓰여서 하고 싶은 말을 삼킬 때가 많다.", dim: { STAI_T: 1, RD: 0.4 } },
+  { id: 73, text: "충분히 쉬었다고 생각해도 몸에 힘이 빠지고 작은 움직임조차 귀찮을 때가 많다.", dim: { DEP: 1, DEP_SOM: 1 } },
+  { id: 74, text: "최근 일주일간 컨디션이 전반적으로 가볍고 하루를 시작할 힘이 있었다.", dim: { DEP: -1, DEP_SOM: -1 } },
+  { id: 75, text: "남들이 다 하는 평범한 방식보다 나만의 색다른 시도를 해보는 게 재미있다.", dim: { NS: 1, O: 0.7 } },
+  { id: 76, text: "한 번 상처받거나 실패했던 경험이 있으면 비슷한 상황은 오래 피하게 된다.", dim: { HA: 1 } },
+  { id: 77, text: "모임에서 어색한 침묵이 흐르면 내가 먼저 화제를 꺼내 분위기를 띄우는 편이다.", dim: { EI: 1, E: 0.8 } },
+  { id: 78, text: "최근 며칠 동안 특별한 긴장감 없이 비교적 느긋하게 지내고 있다.", dim: { STAI_S: -1 } },
+  { id: 79, text: "대화하다 보면 처음 주제에서 꼬리에 꼬리를 물고 엉뚱한 상상으로 잘 넘어간다.", dim: { SN: 1, O: 0.6 } },
+  { id: 80, text: "의견이 충돌할 때 감정적인 호소보다 객관적인 근거와 팩트가 더 설득력 있다.", dim: { TF: 1 } },
+  { id: 81, text: "갑작스러운 일정 변경이나 계획 번복은 나를 꽤 피곤하고 예민하게 만든다.", dim: { JP: 1, HA: 0.3 } },
+  { id: 82, text: "나는 주변 사람들에게 도움이 되기보다 짐이 되는 것 같다는 생각이 든 적이 있다.", dim: { DEP: 1, DEP_COG: 1, SD: -0.4 } },
+  { id: 83, text: "가까운 친구나 가족과 어울려도 예전처럼 진심으로 즐겁다는 느낌이 잘 안 든다.", dim: { DEP: 1, DEP_AN: 1 } },
+  { id: 84, text: "주변 사람이 내 부탁이나 작은 도움을 차일피일 미루고 직접 움직여 주지 않을 때 말과 행동이 다르다고 느껴 실망하게 된다.", dim: { LL_ACT: 1 } },
+  { id: 85, text: "친한 사람과 한동안 연락이 뜸해도 서운하거나 관계가 멀어질까 봐 불안하지 않다.", dim: { RD: -1 } },
+  { id: 86, text: "한 번 목표를 정하면 중간에 성적이 덜 나오더라도 끝까지 밀어붙여 본다.", dim: { PS: 1 } },
+  { id: 87, text: "기분이 상했을 때 스스로 추스르기보다 주변 상황이 바뀌기를 기다리는 편이다.", dim: { SD: -1 } },
+  { id: 88, text: "경쟁이 붙는 상황에서는 상대를 배려하기보다 내가 이기는 데 집중하는 편이다.", dim: { CO: -1, A: -0.7 } },
+  { id: 89, pair: "stai_t", dir: -1, text: "지나간 실수에 대해서는 금방 털어버리고 다음 일로 넘어가는 편이다.", dim: { STAI_T: -1 } },
+  { id: 90, text: "최근 책이나 영상을 봐도 내용이 머리에 잘 안 들어오고 집중하기 어려웠다.", dim: { DEP: 1, DEP_COG: 1 } },
+  { id: 91, text: "규칙과 절차가 분명하게 정해져 있는 환경이 마음 편하고 일도 잘 된다.", dim: { NS: -1, JP: 0.5 } },
+  { id: 92, text: "중요한 결정을 내릴 때도 오래 망설이기보다 직감을 믿고 빠르게 정하는 편이다.", dim: { HA: -1 } },
+  { id: 93, text: "누군가와 진심으로 마음이 통했다는 느낌이 들 때 가장 큰 에너지를 얻는다.", dim: { RD: 1, TF: -0.4 } },
+  { id: 94, text: "아무 일도 없는데 문득 세상에 나 혼자 남겨진 것 같은 공허함이 밀려올 때가 있다.", dim: { DEP: 1, DEP_EMO: 1 } },
+  { id: 95, text: "시간이 오래 걸리고 손이 많이 가는 일도 꼼꼼히 완성해 놓으면 큰 보람을 느낀다.", dim: { PS: 1, C: 0.6 } },
+  { id: 96, text: "누가 시키지 않아도 나만의 기준과 원칙을 세워 생활 리듬을 지키는 편이다.", dim: { SD: 1, C: 0.6 } },
+  { id: 97, text: "나와 성격이 아주 다른 사람이라도 그 사람 나름의 이유를 이해하려고 노력한다.", dim: { CO: 1, A: 0.8 } },
+  { id: 98, text: "요즘 잠자리에 누워도 긴장이 풀리지 않고 어깨나 목이 뻐근할 때가 있다.", dim: { STAI_S: 1 } },
+  { id: 99, text: "무슨 일을 시작할 때 잘될 가능성보다 혹시 잘못될 가능성이 먼저 떠오른다.", dim: { STAI_T: 1, HA: 0.5 } },
+  { id: 100, text: "최근 힘든 일이 있어도 금방 기분을 전환하고 다시 일상을 잘 꾸려 나간다.", dim: { DEP: -1, DEP_EMO: -1, SD: 0.4 } }
+];
+
+const LIKERT_LABELS = [
+  { v: 1, label: "전혀 아니다" },
+  { v: 2, label: "아닌 편이다" },
+  { v: 3, label: "보통이다" },
+  { v: 4, label: "그런 편이다" },
+  { v: 5, label: "매우 그렇다" }
+];
+
+/* =========================================================
+   심리상담 pre-test 100 — 참여자 즉시 결과 열람 + 내 화면(어드민)
+   ========================================================= */
+const STATIC_ONLY = true;
+
+const state = {
+  role: "member",
+  hasBackend: false,
+  isViewOnly: false,
+  webAdmin: false,
+  view: "admin",
+  adminTab: "decode",
+  mySubmission: null,
+  submissions: [],
+  selectedSubId: null,
+  decoded: null,
+  targetKind: "decoded",       // "submission" | "decoded"
+  reportText: "",
+  reportTarget: null,
+  reportInfo: "",
+  reportBusy: false,
+  testStep: "intro",
+  nickname: "",
+  ageGroup: "청소년(중·고등)",
+  qIdx: 0,
+  answers: Array(QUESTIONS.length).fill(null)
+};
+
+/* ---------- 점수 계산 ---------- */
+function computeScores(answers) {
+  const keys = ["NS","HA","RD","PS","SD","CO","EI","SN","TF","JP","O","C","E","A","STAI_S","STAI_T","DEP","DEP_EMO","DEP_COG","DEP_SOM","DEP_AN","LL_WORD","LL_TIME","LL_GIFT","LL_ACT","LL_TOUCH"];
+  const sums = {};
+  const maxs = {};
+  keys.forEach((k) => { sums[k] = 0; maxs[k] = 0; });
+
+  QUESTIONS.forEach((q, idx) => {
+    const val = Number(answers[idx] || 3) - 3;
+    Object.entries(q.dim).forEach(([k, w]) => {
+      sums[k] += val * w;
+      maxs[k] += 2 * Math.abs(w);
+    });
+  });
+
+  const pct = (k) => {
+    if (!maxs[k]) return 50;
+    return Math.max(5, Math.min(95, Math.round(((sums[k] + maxs[k]) / (2 * maxs[k])) * 100)));
+  };
+
+  const tci = { NS: pct("NS"), HA: pct("HA"), RD: pct("RD"), PS: pct("PS"), SD: pct("SD"), CO: pct("CO") };
+  const mbtiAxes = { E: pct("EI"), N: pct("SN"), T: pct("TF"), J: pct("JP") };
+  const mbti =
+    (mbtiAxes.E >= 50 ? "E" : "I") +
+    (mbtiAxes.N >= 50 ? "N" : "S") +
+    (mbtiAxes.T >= 50 ? "T" : "F") +
+    (mbtiAxes.J >= 50 ? "J" : "P");
+
+  const stai = { state: pct("STAI_S"), trait: pct("STAI_T") };
+  const depression = pct("DEP");
+  const depSub = { emo: pct("DEP_EMO"), cog: pct("DEP_COG"), som: pct("DEP_SOM"), an: pct("DEP_AN") };
+  const loveLang = { word: pct("LL_WORD"), time: pct("LL_TIME"), gift: pct("LL_GIFT"), act: pct("LL_ACT"), touch: pct("LL_TOUCH") };
+
+  const pairGroups = {};
+  QUESTIONS.forEach((q, idx) => {
+    if (q.pair) {
+      if (!pairGroups[q.pair]) pairGroups[q.pair] = [];
+      pairGroups[q.pair].push({ val: Number(answers[idx] || 3), dir: q.dir });
+    }
+  });
+  let errSum = 0;
+  let pairCount = 0;
+  Object.values(pairGroups).forEach((g) => {
+    if (g.length === 2) {
+      pairCount += 1;
+      if (g[0].dir === g[1].dir) errSum += Math.abs(g[0].val - g[1].val);
+      else errSum += Math.abs(g[0].val + g[1].val - 6);
+    }
+  });
+  const maxErr = Math.max(4, pairCount * 4);
+  const consistency = Math.max(20, Math.min(100, Math.round((1 - errSum / maxErr) * 100)));
+
+  return { tci, mbti, mbtiAxes, stai, depression, depSub, loveLang, consistency };
+}
+
+/* ---------- 결과 코드 ---------- */
+function encodeResultCode(nickname, ageGroup, answers) {
+  const payload = JSON.stringify({ n: nickname, a: ageGroup, r: answers });
+  const bytes = new TextEncoder().encode(payload);
+  let bin = "";
+  bytes.forEach((b) => { bin += String.fromCharCode(b); });
+  return "GM5-" + btoa(bin);
+}
+
+function decodeResultCode(code) {
+  const raw = String(code || "").trim().replace(/\s+/g, "");
+  if (!raw.startsWith("GM5-")) throw new Error("최신 100문항 결과 코드(GM5- 로 시작)를 입력해 주세요.");
+  let obj;
+  try {
+    const bin = atob(raw.slice(4));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    obj = JSON.parse(new TextDecoder().decode(bytes));
+  } catch (e) {
+    throw new Error("코드를 읽을 수 없어요. 복사한 코드가 잘리지 않았는지 확인해 주세요.");
+  }
+  if (!Array.isArray(obj.r) || obj.r.length !== QUESTIONS.length) throw new Error("문항 개수가 맞지 않아요. 최신 100문항 코드인지 확인해 주세요.");
+  return {
+    nickname: String(obj.n || "응답자"),
+    age_group: String(obj.a || "청소년"),
+    answers: obj.r,
+    scores: computeScores(obj.r),
+    result_code: raw,
+    report_text: ""
+  };
+}
+
+/* ---------- 라벨 ---------- */
+function bandLabel(v) {
+  if (v >= 65) return "높음";
+  if (v <= 35) return "낮음";
+  return "보통";
+}
+function clinicalBand(v) {
+  if (v >= 70) return "주의 필요(높음)";
+  if (v >= 50) return "경계(약간 높음)";
+  return "안정(양호)";
+}
+function bandPick(v, high, mid, low, hi = 65, lo = 35) {
+  if (v >= hi) return high;
+  if (v <= lo) return low;
+  return mid;
+}
+
+/* ---------- 해석 인사이트(카드용 요약) ---------- */
+function buildCounselingInsights(scores) {
+  const { tci, mbti, stai, depression } = scores;
+  const depSub = scores.depSub || { emo: depression, cog: depression, som: depression, an: depression };
+  const lines = [];
+
+  if (tci.NS >= 60 && tci.HA >= 60) {
+    lines.push(`[기질 역동 · 양가성] 새로운 자극을 갈망하는 기질(NS ${tci.NS}%)과 실수·위험을 경계하는 기질(HA ${tci.HA}%)이 동시에 높습니다. 하고 싶은 것은 많지만 실패가 두려워 내적 갈등과 에너지 소모가 큰 편이므로, 안전망이 보장된 작은 시도부터 격려해 주면 역량이 크게 열립니다.`);
+  } else if (tci.NS >= 65 && tci.HA <= 40) {
+    lines.push(`[기질 역동 · 탐험형] 새로운 것에 거침없이 뛰어드는 모험가 기질(NS ${tci.NS}%, HA ${tci.HA}%)이 강해요. 일방적인 지시보다 선택권과 자율성을 줄 때 가장 높은 집중력을 보입니다.`);
+  } else if (tci.HA >= 65) {
+    lines.push(`[기질 역동 · 신중형] 돌다리도 두드려 보는 위험회피 기질(HA ${tci.HA}%)이 두드러집니다. 예측 가능하고 안전한 환경이 확보될 때 본래 실력을 발휘하며, 낯선 변화 앞에서는 충분한 준비 시간이 필요합니다.`);
+  } else {
+    lines.push(`[기질 역동 · 균형형] 호기심(NS ${tci.NS}%)과 신중함(HA ${tci.HA}%)이 균형을 이루어, 무리하지 않으면서도 새 경험에 유연하게 적응하는 편입니다.`);
+  }
+
+  if (tci.RD >= 65) {
+    lines.push(`[대인 감수성] 타인의 표정·어조에 민감하게 반응하는 공감형(RD ${tci.RD}%)이에요. 비난에는 쉽게 위축되지만, 구체적이고 따뜻한 인정 한마디가 강력한 동기부여가 됩니다.`);
+  } else if (tci.RD <= 35) {
+    lines.push(`[대인 독립성] 남의 평가보다 자기 기준이 또렷한 독립형(RD ${tci.RD}%)이에요. 감정적 설득보다 목적과 이유를 논리적으로 납득시켜 주면 잘 따릅니다.`);
+  }
+
+  if (tci.SD >= 65 && tci.CO >= 60) {
+    lines.push(`[성격 성숙도 · 회복탄력성] 자율성(SD ${tci.SD}%)과 연대감(CO ${tci.CO}%)이 모두 높아 자기 조율력과 타인 수용력이 탄탄합니다.`);
+  } else if (tci.SD <= 40) {
+    lines.push(`[자율성 발달] 자율성(SD ${tci.SD}%)이 아직 다듬어지는 단계입니다. 큰 목표 하나를 던져주기보다 실행 가능한 작은 단계를 함께 쪼개 주면 막막함이 크게 줄어듭니다.`);
+  } else if (tci.CO <= 40) {
+    lines.push(`[연대감 발달] 연대감(CO ${tci.CO}%)이 낮은 편이어서 혼자 해내는 힘은 좋지만 도움을 청하는 데 어색함이 있을 수 있습니다. 부탁하는 연습이 관계의 부담을 줄여 줍니다.`);
+  }
+
+  const llMap = [
+    { key: "word", name: "인정하는 말", val: scores.loveLang.word, tip: "구체적인 칭찬과 '고맙다, 네가 자랑스러워' 같은 따뜻한 말 한마디가 가장 큰 힘으로 닿습니다." },
+    { key: "time", name: "함께하는 시간", val: scores.loveLang.time, tip: "휴대폰을 내려놓고 눈을 맞추며 온전히 나를 위한 시간을 내줄 때 가장 사랑받는다고 느낍니다." },
+    { key: "gift", name: "선물", val: scores.loveLang.gift, tip: "크고 비싼 것보다 평소에 지나가며 말한 취향을 기억해 건네는 작은 선물에서 깊은 애정을 느낍니다." },
+    { key: "act", name: "도움의 손길", val: scores.loveLang.act, tip: "말로만 걱정하기보다 바쁘거나 막막해할 때 실제 일을 조용히 거들어 줄 때 가장 크게 마음을 엽니다." },
+    { key: "touch", name: "스킨십", val: scores.loveLang.touch, tip: "어색하지 않은 선에서 어깨를 토닥여 주거나 반갑게 하이파이브·가벼운 포옹을 해줄 때 큰 안정감을 느낍니다." }
+  ].sort((a, b) => b.val - a.val);
+
+  const commTip = ((mbti[2] === "F")
+    ? "정서적 교감(F 성향)이 우선되는 편이므로, 문제 해결책을 꺼내기 전에 '그랬구나, 많이 버거웠겠다' 하고 감정을 먼저 수용해 주어야 마음이 열립니다."
+    : "객관적 명료함(T 성향)을 중시하므로, 모호한 위로보다 '왜 이런 상황이 됐는지' 맥락과 현실적 대안을 차분히 짚어줄 때 신뢰감을 느낍니다.")
+    + ` 특히 제1 사랑의 언어가 '${llMap[0].name}'(${llMap[0].val}%)이므로, ${llMap[0].tip}`;
+
+  const diffST = stai.state - stai.trait;
+  let staiAnalysis = "";
+  if (stai.state >= 65 && stai.trait >= 65) {
+    staiAnalysis = `상태불안(${stai.state}%)과 특성불안(${stai.trait}%)이 동반 상승한 '이중 불안 고위험' 패턴입니다. 평소 기저 예민도 위에 최근 환경적 스트레스가 겹쳐 긴장 상태가 이어질 가능성이 높습니다.`;
+  } else if (stai.state >= 60 && diffST >= 12) {
+    staiAnalysis = `평소 특성불안(${stai.trait}%) 대비 최근 상태불안(${stai.state}%)이 뚜렷하게 높습니다(+${diffST}%p). 본래 불안정한 성향이라기보다 최근의 특정 사건·학업·관계 압박에 의한 '급성 상황 스트레스 반응'으로 해석됩니다.`;
+  } else if (stai.trait >= 65 && diffST <= -12) {
+    staiAnalysis = `현재 상태불안(${stai.state}%)보다 평소 특성불안(${stai.trait}%)이 더 높습니다. 겉으로는 무덤덤해 보여도 내면에서는 사소한 실수나 평가를 오래 곱씹는 '기저 예기불안형' 성향이 있습니다.`;
+  } else {
+    staiAnalysis = `상태불안(${stai.state}%)과 특성불안(${stai.trait}%)이 비교적 안정적인 범위에서 균형을 이루고 있습니다.`;
+  }
+
+  const subArr = [
+    { name: "인지적 자기비난·결정곤란", val: depSub.cog },
+    { name: "정서적 우울·공허감", val: depSub.emo },
+    { name: "신체화·수면·피로", val: depSub.som },
+    { name: "무쾌감·흥미 저하", val: depSub.an }
+  ].sort((a, b) => b.val - a.val);
+  const topDep = subArr[0];
+
+  let depAnalysis = "";
+  if (depression >= 65) {
+    depAnalysis = `우울척도 총점(${depression}%)이 임상적 관심 구간에 해당하며, 특히 '${topDep.name}'(${topDep.val}%) 영역의 부담이 가장 큽니다.`;
+  } else if (depression >= 50) {
+    depAnalysis = `우울척도 총점(${depression}%)이 경계 구간에 걸쳐 있으며, '${topDep.name}'(${topDep.val}%) 신호가 상대적으로 두드러집니다.`;
+  } else {
+    depAnalysis = `우울척도 총점(${depression}%)은 양호한 안정권입니다(상대적으로 높은 요인: ${topDep.name} ${topDep.val}%).`;
+  }
+  if (depSub.som >= 60 && depSub.som - depSub.emo >= 12) {
+    depAnalysis += " 정서적 슬픔보다 수면·식욕·피로 등 신체화 증상이 먼저 올라오는 '가면성 우울' 양상일 수 있어 생활 리듬 점검이 유효합니다.";
+  }
+  if (tci.HA >= 60 && tci.SD <= 45 && (depression >= 55 || stai.trait >= 60)) {
+    depAnalysis += " TCI상 높은 위험회피(HA)와 낮은 자율성(SD)이 맞물려 자책 루프에 빠지기 쉬우므로, 비난을 멈추고 작은 성공 경험을 짚어주는 정서적 지지가 권장됩니다.";
+  }
+
+  return { lines, commTip, llRank: llMap, mentalTip: `${staiAnalysis} ${depAnalysis}` };
+}
+
+/* =========================================================
+   상세 종합심리 리포트 (약 5,000자) 생성기
+   ========================================================= */
+const TCI_TEXT = {
+  NS: {
+    high: "자극추구(NS)가 높습니다. 새로운 사람·장소·아이디어에 민감하게 반응하고, 익숙한 것보다 낯선 것에서 각성과 즐거움을 얻는 기질입니다. 호기심이 생각에서 행동으로 넘어가는 속도가 빨라 시작이 힘차고, 변화가 많은 환경에서 오히려 집중력이 올라갑니다. 다만 동시에 벌여 놓는 일이 늘어나 마무리가 흩어지기 쉬우므로, '지금 하는 하나만 끝낸다'는 규칙 하나가 이 기질의 성과를 지켜 줍니다.",
+    mid: "자극추구(NS)는 중간 범위입니다. 새로움에 끌리는 마음과 검증된 방식에 대한 신뢰가 함께 있어, 낯선 상황에서도 무리하지 않고 한 발씩 적응하는 편입니다. 이 균형은 새로운 시도와 안정적인 루틴을 오갈 수 있는 장점이지만, 스스로 선택을 미루면 어느 쪽도 깊어지지 않을 수 있으니 '이번 달은 새로운 것 하나, 유지할 것 하나'처럼 의도적으로 정해 두는 것이 좋습니다.",
+    low: "자극추구(NS)가 낮은 편입니다. 익숙한 장소·루틴·관계에서 안정과 편안함을 얻고, 같은 일을 반복하며 완성도를 높이는 데서 만족을 느낍니다. 예측 가능한 환경에서 실수가 적고 신뢰를 얻지만, 갑작스러운 변화 앞에서는 준비 시간이 필요하고 새로운 기회를 놓치기 쉽습니다. 변화를 '한 번에 하나, 작게' 나누어 접근하면 이 기질의 장점을 잃지 않고 적응 폭을 넓힐 수 있습니다."
+  },
+  HA: {
+    high: "위험회피(HA)가 높습니다. 위험 신호를 빨리 감지하는 경계 회로가 예민해서, 일이 벌어지기 전에 미리 준비하고 점검하는 힘이 좋습니다. 이 기질 덕분에 큰 실수를 피해 온 경우가 많지만, 대가도 있습니다. 시작 전 망설임, 이미 지나간 일을 오래 곱씹는 반추, 예상치 못한 변수에 대한 긴장이 에너지를 크게 씁니다. 걱정이 '준비'로 이어질 때는 힘이 되고 '반복'으로 남을 때는 소모가 되므로, 걱정을 적어 내려가 확인 가능한 할 일과 확인 불가능한 두려움을 구분하는 연습이 특히 효과적입니다.",
+    mid: "위험회피(HA)는 중간 범위입니다. 위험을 감지하는 감각과 새 시도에 나서는 용기가 비교적 균형을 이룹니다. 중요한 결정 앞에서는 충분히 따져 보고, 일상적인 일에서는 가볍게 움직일 수 있는 상태입니다. 다만 피로가 쌓이거나 평가를 받는 상황에서는 경계가 갑자기 올라갈 수 있으니, 잠과 휴식을 먼저 지키는 것이 이 균형을 유지하는 방법입니다.",
+    low: "위험회피(HA)가 낮습니다. 낙관적이고 대담해서 실패를 크게 두려워하지 않고 일단 부딪혀 보는 힘이 있습니다. 이 힘은 기회를 잡는 속도로 나타나지만, 위험을 가볍게 보아 무리한 선택을 하거나 회복에 시간이 걸릴 수 있습니다. 큰 지출·계약·건강처럼 되돌리기 어려운 결정 앞에서는 '하룻밤 재우기'와 체크리스트 한 장을 습관으로 두면 강점만 남습니다."
+  },
+  RD: {
+    high: "사회적 민감성(RD)이 높습니다. 타인의 표정·말투·분위기 변화를 섬세하게 읽고, 관계의 온도를 중요하게 여깁니다. 공감 능력과 정서적 지지가 자연스러워 사람들이 이 사람 곁에서 위로를 받고, 함께하는 일에서 신뢰를 얻습니다. 반면 거절이나 비난의 신호에 민감해 작은 말에도 오래 상처받고, 상대의 기분을 지키느라 자기 욕구를 뒤로 미루기 쉽습니다. '지금 내가 원하는 것'을 문장으로 말하는 연습이 이 기질을 지켜 줍니다.",
+    mid: "사회적 민감성(RD)은 중간 범위입니다. 관계를 소중히 여기면서도 타인의 평가에 지나치게 흔들리지 않는 편으로, 협력이 필요한 자리에서 무리 없이 적응합니다. 다만 가까운 관계에서 실망이 생기면 의외로 오래 마음에 남을 수 있으니, 서운함을 쌓아 두기보다 그때그때 짧게 말해 두는 것이 좋습니다.",
+    low: "사회적 민감성(RD)이 낮은 편입니다. 남의 시선보다 자기 기준과 목표가 또렷하고, 혼자 결정하고 밀고 나가는 힘이 있습니다. 감정적 호소보다 이유와 논리로 설득될 때 움직이며, 관계에서 과하게 휘둘리지 않습니다. 다만 상대는 이 무덤덤함을 '무관심'으로 읽을 수 있으므로, 마음이 없어서가 아니라 표현이 적다는 것을 말로 한 번씩 알려 주면 오해가 크게 줄어듭니다."
+  },
+  PS: {
+    high: "인내력(PS)이 높습니다. 목표를 정하면 쉽게 포기하지 않고, 어려운 과제에서도 완성까지 붙잡고 가는 힘이 있습니다. 성취를 향한 집중과 책임감이 강해 주변에서 믿음직한 사람으로 평가받습니다. 그 힘이 지나치면 완벽주의로 변해 '충분히 잘한 것'을 인정하지 못하고, 지친 상태에서도 멈추지 못해 소진되기 쉽습니다. 스스로에게 '오늘은 80%에서 끝내기'를 허락하는 것이 지속 가능한 성과를 만듭니다.",
+    mid: "인내력(PS)은 중간 범위입니다. 해야 할 일은 끝까지 해내되, 막히면 다른 길도 살펴볼 줄 아는 균형을 갖추고 있습니다. 꾸준함과 유연함이 함께 있어 오래 가는 편이지만, 흥미가 떨어지는 구간에서는 추진력이 약해질 수 있으니 마감과 보상을 작게 자주 두면 힘이 유지됩니다.",
+    low: "인내력(PS)이 낮은 편입니다. 한 가지에 오래 매달리기보다 여러 가능성을 오가며 에너지를 얻고, 지루해지면 빠르게 손을 떼는 편입니다. 순발력과 전환 능력이 강점이지만 장기 과제에서는 마무리가 흩어지기 쉽습니다. 큰 일을 '30분 단위'로 쪼개고, 시작 전에 끝내는 시간을 달력에 못 박아 두는 방식이 이 기질에 잘 맞습니다."
+  },
+  SD: {
+    high: "자율성(SD)이 높습니다. 자기 삶의 주인으로서 목표를 세우고, 감정과 충동을 조절하며 책임 있게 행동하는 성격 자원이 잘 발달해 있습니다. 스스로 결정한 일에 대한 몰입이 깊고, 실패해도 원인을 자기 안에서 찾아 고쳐 나갈 수 있습니다. 이 힘은 위기에서 특히 빛나지만, 혼자 다 해내려는 습관으로 이어지면 도움을 청할 타이밍을 놓칩니다.",
+    mid: "자율성(SD)은 중간 범위입니다. 스스로 결정하는 힘과 주변의 지지를 받아들이는 힘이 함께 있습니다. 다만 피로가 크거나 불확실성이 높은 시기에는 판단이 흔들리고 미루기가 늘어날 수 있으니, 그럴 때일수록 결정을 작게 쪼개고 미루는 이유를 한 줄 적어 보는 것이 도움이 됩니다.",
+    low: "자율성(SD)이 아직 다듬어지는 단계입니다. 목표를 세우고 유지하는 힘이 상황과 기분에 따라 흔들리고, 결정을 미루거나 다른 사람의 판단에 기대는 일이 있습니다. 이는 의지의 문제가 아니라 아직 연습량이 부족한 기술에 가깝습니다. 큰 목표 하나를 '오늘 20분에 할 수 있는 행동'으로 바꿔 함께 계획하고, 완료 여부를 눈에 보이게 기록하면 자율성은 빠르게 자랍니다."
+  },
+  CO: {
+    high: "연대감(CO)이 높습니다. 자신을 사회의 일부로 여기고, 다른 사람의 입장을 이해하며 협력하는 힘이 큽니다. 팀에서 분위기를 부드럽게 만들고, 갈등이 생겨도 관계를 끊기보다 풀어 보려는 태도가 있습니다. 다만 모두를 만족시키려다 자기 몫을 잃거나, 거절을 못 해 과부하가 걸리기 쉬우니 '내가 감당할 수 있는 범위'를 먼저 말하는 연습이 필요합니다.",
+    mid: "연대감(CO)은 중간 범위입니다. 협력이 필요한 자리에서는 잘 어울리고, 혼자 할 일은 혼자 정리할 수 있는 균형을 가지고 있습니다. 관계에서 지나친 부담을 지지도, 지나치게 선을 긋지도 않는 편입니다.",
+    low: "연대감(CO)이 낮은 편입니다. 자기 기준과 목표를 우선하고, 집단의 분위기보다 일의 본질을 봅니다. 이 힘은 복잡한 자리에서 핵심을 짚는 데 유리하지만, 상대에 따라 '차갑다'는 인상을 줄 수 있습니다. 결정을 통보하기 전에 이유를 한두 문장 덧붙이면 협력의 비용이 크게 줄어듭니다."
+  }
+};
+
+const MBTI_TEXT = {
+  E: "외향(E) 우세 — 에너지가 사람과 활동에서 채워지는 편입니다. 대화를 통해 생각을 정리하고, 함께할 때 추진력이 올라갑니다. 혼자 있는 시간이 길어지면 가라앉을 수 있어, 하루 한 번은 사람과 말을 나누는 것이 컨디션 관리에 도움이 됩니다.",
+  I: "내향(I) 우세 — 에너지가 혼자만의 정리와 깊이에서 채워지는 편입니다. 말하기 전에 머릿속에서 정리하는 시간이 필요하고, 사람이 많은 자리에 오래 있으면 소모가 큽니다. 약속 사이에 혼자 회복할 틈을 미리 비워 두는 것이 이 성향의 필수 조건입니다.",
+  N: "직관(N) 우세 — 눈에 보이는 사실보다 그 뒤의 의미와 가능성을 먼저 봅니다. 큰 그림을 그리고 앞을 내다보는 힘이 있어 새 아이디어를 잘 만들지만, 구체적인 실행 단계에서 디테일이 빠질 수 있습니다. 생각을 '오늘 할 한 가지'로 내려놓는 습관이 균형을 만듭니다.",
+  S: "감각(S) 우세 — 현재의 사실과 구체적인 경험을 신뢰합니다. 설명보다 실제 예시, 추상보다 숫자와 절차가 잘 들어오고, 해 본 일을 정확하게 반복하는 힘이 좋습니다. 다만 익숙한 것에 머무르면 새 가능성을 놓칠 수 있으니, 한 달에 한 번은 낯선 시도를 일정에 넣어 두는 것이 좋습니다.",
+  T: "사고(T) 우세 — 결정의 기준이 논리와 일관성에 있습니다. 문제를 감정과 분리해 원인을 짚고 해결책을 찾는 데 능하며, 애매한 위로보다 정확한 대안을 신뢰합니다. 다만 상대가 힘든 상황일 때 '맞는 말'이 '위로'가 되지는 않으므로, 해결책을 꺼내기 전에 감정을 한 번 인정해 주는 문장이 관계의 온도를 바꿉니다.",
+  F: "감정(F) 우세 — 결정의 기준에 사람과 관계의 영향이 함께 들어갑니다. 상대의 기분을 살피고 분위기를 부드럽게 만드는 힘이 있으며, 정서적 지지가 곧 신뢰로 이어집니다. 다만 모두의 기분을 맞추려다 자기 필요를 미루기 쉬우니, '나는 이렇게 느꼈다'를 사실로 말하는 연습이 필요합니다.",
+  J: "판단(J) 우세 — 계획을 세우고 미리 끝내는 방식에서 안정을 얻습니다. 결정이 빨라 일이 앞으로 나가고, 마감을 지키는 힘이 좋습니다. 다만 계획이 틀어지면 불안과 짜증이 올라오기 쉬우니, 일정에 '여유 20%'를 미리 넣어 두면 훨씬 편안해집니다.",
+  P: "인식(P) 우세 — 정해진 것보다 열린 가능성을 두고 유연하게 움직입니다. 갑작스러운 변화에 잘 적응하고, 마감 직전의 집중력이 오히려 강합니다. 다만 미루기가 누적되면 스스로를 탓하게 되므로, 마감을 '스스로 만든 중간 마감'으로 쪼개 두는 것이 이 성향에 잘 맞는 전략입니다."
+};
+
+const MBTI_NICK = {
+  ISTJ: "책임과 절차로 신뢰를 쌓는 관리자형", ISFJ: "조용히 챙기고 지키는 수호자형",
+  INFJ: "사람의 마음을 읽고 방향을 그리는 통찰형", INTJ: "구조를 설계하고 끝까지 밀어붙이는 전략형",
+  ISTP: "문제를 손으로 풀어내는 실전형", ISFP: "자기 감각과 취향을 지키는 예술가형",
+  INFP: "가치와 진심을 좇는 이상주의형", INTP: "원리를 파고드는 분석형",
+  ESTP: "지금 이 순간에 강한 승부사형", ESFP: "분위기를 살리는 흥행형",
+  ENFP: "사람과 가능성에 불을 붙이는 영감형", ENTP: "아이디어로 판을 흔드는 발명형",
+  ESTJ: "목표를 현실로 바꾸는 추진형", ESFJ: "관계를 정리하고 챙기는 조율형",
+  ENFJ: "사람을 성장시키는 이끄는 형", ENTJ: "결정하고 지휘하는 지휘관형"
+};
+
+const LOVE_META = [
+  { key: "word", name: "인정하는 말", emoji: "💬" },
+  { key: "time", name: "함께하는 시간", emoji: "🕰️" },
+  { key: "gift", name: "선물", emoji: "🎁" },
+  { key: "act", name: "도움의 손길", emoji: "🤝" },
+  { key: "touch", name: "스킨십", emoji: "🫂" }
+];
+
+const LOVE_TEXT = {
+  word: { high: "말로 인정받을 때 가장 크게 채워집니다. '네가 있어서 좋다', '이번에 정말 잘했어'처럼 구체적인 칭찬이 하루의 에너지를 바꿉니다. 반대로 무시나 퉁명스러운 말 한마디에 오래 가라앉습니다.", low: "말보다 행동이나 시간에서 애정을 확인하는 편이라, 칭찬이 오히려 어색하게 느껴질 수 있습니다." },
+  time: { high: "온전히 집중해 주는 시간이 사랑의 증거입니다. 같은 공간에 있기만 한 것이 아니라, 휴대폰을 내려놓고 눈을 맞추는 시간이 필요합니다. 약속이 취소되거나 대화 중에 딴 데를 보면 크게 서운해합니다.", low: "함께 있는 시간의 양보다 그 시간의 밀도나 다른 표현을 더 중시합니다." },
+  gift: { high: "작은 것이라도 '나를 떠올렸다'는 증표에서 사랑을 느낍니다. 비싼 것보다 평소 말한 취향을 기억해 건네는 물건이 오래 남습니다. 잊힌 기념일은 단순한 실수가 아니라 마음의 크기로 해석될 수 있습니다.", low: "선물 자체보다 그 순간의 대화나 함께한 시간에서 더 큰 의미를 찾습니다." },
+  act: { high: "말보다 행동이 진심을 보여 준다고 느낍니다. 바쁘거나 지칠 때 말없이 일을 거들어 주는 손길, 실제로 문제를 해결해 주는 행동이 가장 큰 위로가 됩니다. 반대로 말만 앞서면 신뢰가 흔들립니다.", low: "실질적인 도움보다 감정적 교감이나 표현에서 애정을 확인하는 편입니다." },
+  touch: { high: "어깨를 토닥이거나 손을 잡는 자연스러운 접촉에서 안정과 애정을 느낍니다. 말보다 몸의 온도가 먼저 마음을 풀어 줍니다. 다만 관계의 거리감이 있는 상태에서 갑작스러운 접촉은 부담이 될 수 있어, 신뢰가 쌓인 뒤에 힘을 발휘합니다.", low: "스킨십보다 말이나 함께하는 시간에서 애정을 더 분명하게 느끼며, 과한 접촉은 불편할 수 있습니다." }
+};
+
+function makeReport(item) {
+  const scores = item.scores;
+  const tci = scores.tci;
+  const stai = scores.stai;
+  const depression = scores.depression;
+  const depSub = scores.depSub || { emo: depression, cog: depression, som: depression, an: depression };
+  const mbti = scores.mbti;
+  const ax = scores.mbtiAxes;
+  const consistency = scores.consistency ?? 85;
+  const nickname = item.nickname || "응답자";
+  const ageGroup = item.age_group || "청소년";
+  const loveRank = LOVE_META.map((m) => ({ ...m, val: scores.loveLang[m.key] })).sort((a, b) => b.val - a.val);
+
+  const depArr = [
+    { name: "정서적 우울·공허감", key: "emo", val: depSub.emo },
+    { name: "인지적 자기비난·결정곤란", key: "cog", val: depSub.cog },
+    { name: "신체화·수면·피로", key: "som", val: depSub.som },
+    { name: "무쾌감·흥미 저하", key: "an", val: depSub.an }
+  ].sort((a, b) => b.val - a.val);
+
+  const depBand = depression >= 70 ? "높음(임상적 관심 구간)"
+    : depression >= 60 ? "경계 상단"
+    : depression >= 45 ? "경계선"
+    : depression >= 30 ? "낮은 편(양호)"
+    : "매우 낮음(안정)";
+
+  const diffST = stai.state - stai.trait;
+  const S = [];
+
+  /* ---------- 표지 ---------- */
+  S.push(`■ ${nickname}님 상세 종합심리 리포트 — 심리상담 pre-test 100
+연령대: ${ageGroup} · 응답 일관성(신뢰도) ${consistency}% · TCI 기질·성격 6척도 / MBTI 4지표 / 5가지 사랑의 언어 / STAI 상태·특성불안 / 우울척도 4대 하위요인을 통합한 해석입니다.`);
+
+  /* ---------- 요약 ---------- */
+  const summaryType = `${mbti}(${MBTI_NICK[mbti] || "고유한 성향"})`;
+  S.push(`Ⅰ. 한눈에 보는 종합 요약
+${nickname}님은 ${summaryType}의 결을 가진 분으로, 기질에서는 자극추구 ${tci.NS}%·위험회피 ${tci.HA}%·사회적 민감성 ${tci.RD}%·인내력 ${tci.PS}%, 성격 자원에서는 자율성 ${tci.SD}%·연대감 ${tci.CO}%로 나타났습니다. 정서 상태는 상태불안 ${stai.state}%·특성불안 ${stai.trait}%, 우울척도 ${depression}%(${depBand})입니다. 마음이 가장 쉽게 열리는 통로는 '${loveRank[0].name}'(${loveRank[0].val}%)이며, 다음은 '${loveRank[1].name}'(${loveRank[1].val}%)입니다. 이 리포트는 점수를 나무라기 위한 것이 아니라, 지금의 작동 방식을 이해하고 다음 한 걸음을 고르기 위한 지도로 읽어 주세요.`);
+
+  /* ---------- TCI 기질 ---------- */
+  S.push(`Ⅱ. 기질 프로파일 — 타고난 반응 방식 (TCI)
+${bandPick(tci.NS, TCI_TEXT.NS.high, TCI_TEXT.NS.mid, TCI_TEXT.NS.low)}
+${bandPick(tci.HA, TCI_TEXT.HA.high, TCI_TEXT.HA.mid, TCI_TEXT.HA.low)}
+${bandPick(tci.RD, TCI_TEXT.RD.high, TCI_TEXT.RD.mid, TCI_TEXT.RD.low)}
+${bandPick(tci.PS, TCI_TEXT.PS.high, TCI_TEXT.PS.mid, TCI_TEXT.PS.low)}`);
+
+  /* ---------- 성격 자원 ---------- */
+  S.push(`Ⅲ. 성격 자원 — 지금 다듬어지는 힘 (SD·CO)
+${bandPick(tci.SD, TCI_TEXT.SD.high, TCI_TEXT.SD.mid, TCI_TEXT.SD.low)}
+${bandPick(tci.CO, TCI_TEXT.CO.high, TCI_TEXT.CO.mid, TCI_TEXT.CO.low)}`);
+
+  /* ---------- 기질 조합 역동 ---------- */
+  const combo = [];
+  if (tci.NS >= 60 && tci.HA >= 60) {
+    combo.push(`자극추구(NS ${tci.NS}%)와 위험회피(HA ${tci.HA}%)가 함께 높은 '양가 기질' 조합입니다. 머릿속에서는 새 일을 벌이고 싶은 충동과, 잘못되면 어떡하나 하는 경계가 동시에 작동합니다. 그래서 시작 전에 에너지가 크게 새고, 결정을 여러 번 미룬 끝에 스스로에게 실망하는 패턴이 반복되기 쉽습니다. 이 조합의 해법은 용기를 내는 것이 아니라 '되돌릴 수 있는 작은 시도'를 설계하는 것입니다. 실패 비용을 미리 작게 만들어 두면, 경계 회로가 덜 저항하고 행동이 시작됩니다.`);
+  } else if (tci.NS >= 60 && tci.HA <= 40) {
+    combo.push(`자극추구가 높고 위험회피가 낮은 '탐험형' 조합입니다. 시작이 빠르고 실패를 두려워하지 않아 새로운 기회를 남보다 먼저 잡습니다. 대신 벌여 놓은 일이 겹치고, 회복 비용을 계산하지 않아 갑자기 지치는 일이 생깁니다. 시작 전에 '끝내는 날'을 정하고, 한 번에 진행할 일의 개수를 스스로 제한하면 이 추진력이 오래갑니다.`);
+  } else if (tci.HA >= 60 && tci.NS <= 40) {
+    combo.push(`위험회피가 높고 자극추구가 낮은 '안정 설계형' 조합입니다. 예측 가능한 환경에서 정확하고 신뢰할 수 있는 결과를 냅니다. 변화가 강요되는 상황에서는 준비 시간을 요구하고, 그 시간을 주지 않으면 실력이 나오지 않습니다. 변화를 만났을 때 '무엇이 그대로인지'를 먼저 확인하면 불안이 절반으로 줄어듭니다.`);
+  } else {
+    combo.push(`자극추구(${tci.NS}%)와 위험회피(${tci.HA}%)가 균형을 이룹니다. 새로움을 향한 호기심과 안전을 지키려는 신중함이 함께 있어, 무리하지 않으면서도 필요한 변화를 받아들이는 편입니다. 이 균형이 깨질 때는 대개 피로가 원인이므로, 결정이 늦어지는 시기에는 잠과 휴식을 먼저 점검해 보세요.`);
+  }
+  if (tci.RD >= 60 && tci.SD <= 50) {
+    combo.push(`사회적 민감성(RD ${tci.RD}%)에 비해 자율성(SD ${tci.SD}%)이 낮은 조합은 '타인의 기분이 나의 결정을 앞서는' 구조를 만듭니다. 거절이 두려워 원하는 것을 말하지 못하고, 관계를 지키기 위해 감정을 삼킵니다. 이때 필요한 것은 냉정해지는 것이 아니라, 짧고 분명한 문장으로 자기 입장을 말하는 연습입니다.`);
+  } else if (tci.RD <= 40 && tci.CO <= 45) {
+    combo.push(`사회적 민감성과 연대감이 모두 낮은 편이어서 혼자 판단하고 밀고 나가는 힘이 강합니다. 이 힘은 효율로 나타나지만, 주변에서는 '함께하지 않는다'는 인상으로 읽힐 수 있습니다. 결정을 알릴 때 이유와 함께 상대의 몫을 한 줄 덧붙이는 것만으로 협력의 질이 달라집니다.`);
+  } else {
+    combo.push(`관계 지향(RD ${tci.RD}%)과 자기 주도성(SD ${tci.SD}%)이 비교적 균형을 이루고 있습니다. 사람을 챙기면서도 자기 기준을 잃지 않는 편으로, 갈등 상황에서도 감정과 사실을 나누어 볼 수 있는 자원이 있습니다.`);
+  }
+  if (tci.PS >= 65 && tci.HA >= 60) {
+    combo.push(`인내력(PS ${tci.PS}%)과 위험회피(HA ${tci.HA}%)가 함께 높으면 '완벽하게 준비되지 않으면 시작하지 못하고, 시작하면 멈추지 못하는' 패턴이 생기기 쉽습니다. 성과는 나오지만 회복이 늦습니다. 일정에 '일부러 덜어내는 시간'을 넣는 것이 이 조합의 필수 안전장치입니다.`);
+  }
+  S.push(`Ⅳ. 기질 조합의 역동 — 점수들이 만나 만들어지는 패턴
+${combo.join("\n")}`);
+
+  /* ---------- MBTI ---------- */
+  S.push(`Ⅴ. MBTI 4지표와 일상의 결
+${MBTI_TEXT[mbti[0]]}
+${MBTI_TEXT[mbti[1]]}
+${MBTI_TEXT[mbti[2]]}
+${MBTI_TEXT[mbti[3]]}
+종합하면 ${mbti} 유형으로, 흔히 '${MBTI_NICK[mbti] || "고유한 성향"}'의 결로 설명됩니다. 네 지표의 세기(외향 ${ax.E}% · 직관 ${ax.N}% · 사고 ${ax.T}% · 판단 ${ax.J}%)를 보면 이 유형 안에서도 어느 쪽으로 치우쳐 있는지 알 수 있습니다. 60%에 가까운 지표는 상황에 따라 양쪽을 오가고, 80%를 넘는 지표는 그 방향이 매우 뚜렷해 상대가 적응하기 어려울 수 있습니다.`);
+
+  /* ---------- 사랑의 언어 ---------- */
+  S.push(`Ⅵ. 5가지 사랑의 언어 — 마음이 열리는 통로
+1순위 '${loveRank[0].name}'(${loveRank[0].val}%) — ${loveRank[0].high || LOVE_TEXT[loveRank[0].key].high}
+2순위 '${loveRank[1].name}'(${loveRank[1].val}%) — ${LOVE_TEXT[loveRank[1].key].high}
+그 아래로 '${loveRank[2].name}'(${loveRank[2].val}%), '${loveRank[3].name}'(${loveRank[3].val}%), '${loveRank[4].name}'(${loveRank[4].val}%) 순입니다. 상위 두 가지가 함께 충족될 때 만족감이 가장 크고, 하위 항목이 부족해도 크게 흔들리지 않습니다. 반대로 상위 항목이 반복해서 무시되면 작은 실수도 큰 서운함으로 커지므로, 이 리포트를 가까운 사람에게 보여 주고 '이렇게 해 주면 내가 힘이 난다'를 구체적으로 알려 주는 것이 가장 실용적입니다.`);
+
+  /* ---------- 불안 ---------- */
+  let staiText = "";
+  if (stai.state >= 65 && stai.trait >= 65) {
+    staiText = `상태불안(${stai.state}%)과 특성불안(${stai.trait}%)이 함께 높습니다. 타고난 예민함 위에 최근의 부담이 겹친 상태로, 몸이 쉬는 순간에도 긴장이 풀리지 않을 수 있습니다. 이 상태에서는 판단력과 수면이 가장 먼저 흔들리므로, 정신적인 결심보다 몸의 리듬(수면·식사·호흡)을 먼저 되찾는 것이 순서입니다. 2주 이상 지속된다면 전문가 상담을 권합니다.`;
+  } else if (stai.state >= 60 && diffST >= 10) {
+    staiText = `특성불안(${stai.trait}%)에 비해 최근 상태불안(${stai.state}%)이 ${diffST}%p 높습니다. 평소에는 비교적 담담한 편인데, 지금 특정한 사건이나 압박이 긴장을 끌어올린 '상황성 반응'으로 보입니다. 원인이 정리되면 대개 되돌아오므로, 요즘 무엇이 가장 신경 쓰이는지 한 문장으로 적어 보는 것만으로도 강도가 낮아집니다.`;
+  } else if (stai.trait >= 65) {
+    staiText = `특성불안(${stai.trait}%)이 상태불안(${stai.state}%)보다 높은 '기저 예기불안형'입니다. 겉으로는 차분해 보여도 속으로는 결과를 미리 걱정하고 실수를 오래 곱씹습니다. 이 성향은 준비를 잘하게 만드는 자원이지만, 걱정이 '준비'가 아니라 '반복'이 될 때 에너지를 빼앗습니다. 걱정을 종이에 옮겨 '지금 할 수 있는 것'과 '할 수 없는 것'으로 나누는 방법이 특히 잘 맞습니다.`;
+  } else {
+    staiText = `상태불안(${stai.state}%)과 특성불안(${stai.trait}%)이 모두 안정 범위에 있습니다. 스트레스가 있어도 회복이 빠른 편이고, 긴장 상황에서도 몸과 생각이 크게 흔들리지 않습니다. 지금의 수면·운동·휴식 패턴을 유지하는 것 자체가 가장 좋은 예방입니다.`;
+  }
+  S.push(`Ⅶ. 불안 프로파일 — STAI 상태불안·특성불안
+${staiText}`);
+
+  /* ---------- 우울 ---------- */
+  const depLines = depArr.map((d) => {
+    const t = d.val >= 70 ? `${d.name} ${d.val}% — 이 영역의 부담이 두드러집니다. 일상 기능에 영향을 주고 있다면 가장 먼저 손대야 할 지점입니다.`
+      : d.val >= 55 ? `${d.name} ${d.val}% — 경계 구간으로, 피로가 쌓이는 시기에 이 영역이 먼저 올라옵니다.`
+      : d.val >= 40 ? `${d.name} ${d.val}% — 보통 범위로, 현재는 큰 부담 없이 지나가고 있습니다.`
+      : `${d.name} ${d.val}% — 낮은 편으로, 이 영역은 안정적으로 유지되고 있습니다.`;
+    return t;
+  });
+  let depText = `우울척도 종합 ${depression}%(${depBand})입니다. 네 하위 요인을 나누어 보면 다음과 같습니다.\n${depLines.join("\n")}`;
+  if (depSub.som >= 60 && depSub.som - depSub.emo >= 10) {
+    depText += `\n특히 신체화 요인(${depSub.som}%)이 정서 요인(${depSub.emo}%)보다 높은 '가면성 우울' 양상이 보입니다. 슬프다는 감정보다 잠이 안 오고, 피곤하고, 어깨가 굳고, 소화가 안 되는 증상으로 먼저 나타나는 형태입니다. 이때는 마음을 들여다보기 전에 수면 시간과 햇빛 노출을 먼저 고치는 것이 효과적입니다.`;
+  }
+  if (tci.HA >= 60 && tci.SD <= 45) {
+    depText += `\nTCI의 높은 위험회피(HA ${tci.HA}%)와 낮은 자율성(SD ${tci.SD}%)이 우울 신호를 키우는 구조도 보입니다. 실수를 크게 느끼고 스스로를 탓하는 반추가 길어지면 기분이 내려앉기 쉽습니다. 이 고리에서는 '내가 잘못해서'라는 문장을 '지금 상황이 어려운 것'으로 바꾸어 말해 보는 연습이 도움이 됩니다.`;
+  }
+  S.push(`Ⅷ. 우울 프로파일 — 4대 하위 요인
+${depText}`);
+
+  /* ---------- 신뢰도 ---------- */
+  const confText = consistency >= 85 ? "응답 일관성이 높아 결과의 신뢰도가 좋습니다. 문항을 성실하게 읽고 답한 것으로 판단됩니다."
+    : consistency >= 70 ? "응답 일관성이 양호한 편입니다. 일부 문항에서 상황에 따라 답이 달라졌을 수 있으나 해석에는 무리가 없습니다."
+    : consistency >= 55 ? "응답 일관성이 중간 수준입니다. 최근 컨디션이 문항마다 달랐거나, 비슷한 문항을 다르게 느꼈을 수 있습니다. 점수는 경향으로 읽고 단정하지 않는 것이 좋습니다."
+    : "응답 일관성이 낮은 편입니다. 서로 반대되는 문항에서 답이 크게 엇갈렸는데, 이는 검사의 신뢰도를 낮추는 요인입니다. 가능하면 마음이 차분한 때 다시 응답해 보시길 권합니다.";
+  S.push(`Ⅸ. 응답 일관성(신뢰도) ${consistency}%
+${confText}`);
+
+  /* ---------- 소통 방법 ---------- */
+  const comm = [];
+  if (mbti[2] === "F") {
+    comm.push(`대화할 때 결론보다 감정이 먼저입니다. '그랬구나, 많이 힘들었겠다'처럼 감정을 한 번 받아 주면 그다음 이야기를 스스로 꺼냅니다. 해결책은 물어볼 때만 꺼내는 것이 좋습니다.`);
+  } else {
+    comm.push(`대화할 때 정확함과 논리가 중요합니다. '왜 그런 일이 생겼는지' 맥락과 선택지를 차분히 정리해 주면 신뢰합니다. 감정적 위로만 이어지면 오히려 답답해할 수 있습니다.`);
+  }
+  if (mbti[0] === "I") {
+    comm.push(`말을 꺼내기까지 시간이 필요합니다. 답을 재촉하지 말고 '정리되면 알려 줘'라고 여유를 주면 훨씬 솔직한 이야기가 나옵니다.`);
+  } else {
+    comm.push(`말하면서 생각을 정리하는 편이라, 대화 자체가 정리 과정입니다. 끊지 않고 들어 주는 것만으로도 절반은 해결됩니다.`);
+  }
+  if (tci.HA >= 60) {
+    comm.push(`실수나 평가에 예민하므로 '왜 그랬어'보다 '어떻게 됐든 같이 정리하자'가 안전합니다. 지적은 짧게, 인정은 구체적으로 해 주세요.`);
+  }
+  if (tci.RD >= 60) {
+    comm.push(`표정과 말투를 오래 기억합니다. 무심코 던진 한마디가 하루를 좌우할 수 있으니, 바쁘더라도 목소리 톤을 한 번 낮추는 것이 큰 배려가 됩니다.`);
+  }
+  comm.push(`가장 강력한 통로는 '${loveRank[0].name}'입니다. ${LOVE_TEXT[loveRank[0].key].high} 이 방식을 하루 한 번, 작게라도 반복해 보세요.`);
+  S.push(`Ⅹ. 맞춤 소통 방법 — 이 사람에게 통하는 말
+${comm.join("\n")}`);
+
+  /* ---------- 실천법 ---------- */
+  S.push(`Ⅺ. 우울·불안을 이기는 4주 실천 설계
+1주차 — 몸의 리듬부터. 잠자는 시간과 깨어나는 시간을 30분 안으로 고정하고, 아침 햇빛을 10분 이상 쬐세요. 수면은 감정 조절의 바닥 공사입니다. 카페인은 오후 2시 이후로 줄이고, 자기 전 30분은 화면을 내려놓습니다. 이 한 가지만 지켜도 상태불안은 눈에 띄게 내려가는 경우가 많습니다.
+2주차 — 생각의 반추 끊기. 걱정이 올라오면 3분 타이머를 켜고 종이에 전부 적은 뒤, '지금 내가 할 수 있는 것'에 동그라미를 칩니다. 할 수 없는 걱정은 '보류 상자'에 적어 두고 정해진 시간에만 다시 봅니다. 자기비난 문장이 나오면 '그건 사실일까, 증거는 뭐지'를 한 번 물어보세요.
+3주차 — 행동 활성화. 기분이 좋아지기를 기다리지 말고, 기분과 무관하게 작은 행동을 먼저 합니다. 산책 15분, 샤워, 방 정리, 좋아하던 취미 10분처럼 성공이 확실한 것부터 시작합니다. 하루 한 가지를 달력에 표시하면 '해냈다'는 증거가 쌓여 우울의 무쾌감 요인을 직접 겨냥합니다.
+4주차 — 관계와 경계. 부탁과 거절을 한 번씩 연습합니다. '지금은 어려워', '이건 도와줄 수 있어'처럼 짧고 분명한 문장이면 충분합니다. 연대감을 지키면서 자기 몫을 잃지 않는 이 기술이 스트레스의 근원을 줄여 줍니다.
+매주 마지막 날에는 10분 동안 이번 주를 되돌아보고, 다음 주에 바꿀 한 가지만 정하세요. 완벽하게 지키는 것보다 다시 시작하는 횟수가 회복력입니다.`);
+
+  /* ---------- 도움 기준 ---------- */
+  S.push(`Ⅻ. 함께하는 사람을 위한 안내
+이 리포트는 진단이 아니라 현재 상태의 지도입니다. 아래 신호가 2주 이상 이어지면 전문 상담을 권합니다: 거의 매일 우울함이나 흥미 상실이 지속됨, 잠들기 어렵거나 새벽에 자주 깸, 식욕과 체중의 뚜렷한 변화, 집중이 안 되고 사소한 일도 결정하기 어려움, 사람을 피하고 싶고 말할 힘이 없음, 죽음이나 자해에 대한 생각이 스쳐 지나감. 마지막 신호가 한 번이라도 있다면 혼자 두지 말고 즉시 도움을 요청해 주세요. 자살예방상담 109, 정신건강상담 1577-0199, 청소년 상담 1388은 24시간 연결됩니다.
+가까운 사람이 해 줄 수 있는 가장 좋은 일은 조언이 아니라 곁에 있어 주는 것입니다. '왜 그래'보다 '요즘 힘들겠다, 나는 여기 있어'가 먼저이고, 식사·산책·병원 동행처럼 몸으로 하는 도움은 말보다 오래 남습니다.`);
+
+  /* ---------- 마무리 ---------- */
+  S.push(`■ 마무리하며
+점수는 지금의 모습을 비추는 사진 한 장이고, 사람은 계속 변합니다. ${nickname}님의 기질은 그 자체로 장점과 비용을 함께 가진 자원입니다. 이 리포트에서 두세 문장만 골라 이번 달에 시도해 보세요. 바뀌는 것은 의지가 아니라 반복되는 작은 행동입니다.`);
+
+  let text = S.join("\n\n");
+
+  /* 길이 보정: 4,500자 이상이 되도록 추가 문단을 붙임 */
+  const extra = [
+    `※ 점수 읽기 안내: TCI와 MBTI 점수는 '좋고 나쁨'이 아니라 반응의 방향과 세기를 나타냅니다. 50%에 가까울수록 두 방향을 상황에 따라 오가고, 65% 이상이면 그 방향이 뚜렷해 상대가 적응할 필요가 생깁니다.`,
+    `※ 정서 척도 안내: 상태불안은 지금 이 시점의 긴장, 특성불안은 평소의 예민한 기질을 가리킵니다. 우울척도는 지난 2주를 기준으로 정서·인지·신체·흥미 네 영역을 나누어 본 값입니다.`,
+    `※ 다시 검사해 볼 시점: 수면과 컨디션이 안정된 뒤 2~4주 간격으로 다시 응답하면, 점수의 변화가 '성향'인지 '상태'인지 구분하는 데 도움이 됩니다. 변화 폭이 크다면 최근 환경의 영향일 가능성이 큽니다.`
+  ];
+  let i = 0;
+  while (text.length < 4600 && i < extra.length) {
+    text += "\n\n" + extra[i];
+    i += 1;
+  }
+  return text;
+}
+
+/* ---------- DOM 도우미 ---------- */
+function el(tag, attrs = {}, children = []) {
+  const node = document.createElement(tag);
+  Object.entries(attrs).forEach(([k, v]) => {
+    if (k === "class") node.className = v;
+    else if (k === "text") node.textContent = v;
+    else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (v !== undefined && v !== null) node.setAttribute(k, v);
+  });
+  children.forEach((c) => {
+    if (typeof c === "string") node.appendChild(document.createTextNode(c));
+    else if (c) node.appendChild(c);
+  });
+  return node;
+}
+
+function copyText(text) {
+  return new Promise((resolve) => {
+    const done = () => resolve(true);
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallback());
+        return;
+      }
+    } catch (e) {}
+    fallback();
+    function fallback() {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      } catch (e) {}
+      resolve(true);
+    }
+  });
+}
+
+function saveTextFile(filename, text) {
+  const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.download = filename;
+  link.href = url;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+/* ---------- 리포트 본문 ---------- */
+function renderReport(item, isAdminView) {
+  const scores = item.scores;
+  const { tci, mbti, mbtiAxes, stai, depression } = scores;
+  const depSub = scores.depSub || { emo: depression, cog: depression, som: depression, an: depression };
+  const insights = buildCounselingInsights(scores);
+  const box = el("div");
+
+  box.appendChild(el("div", { class: "card" }, [
+    el("div", { class: "mbti-badge", text: mbti }),
+    el("h2", { class: "card-title", text: `${item.nickname}님 (${item.age_group}) 마음검사 결과지` }),
+    el("p", { class: "sub", text: `응답 일관성(신뢰도) ${scores.consistency ?? 85}% · 총 100문항 · 현재 버전(Ch.1~4) 전체 해석` })
+  ]));
+
+  if (item.report_text && item.report_text.trim()) {
+    const rcard = el("div", { class: "card report-card" }, [
+      el("h3", { class: "card-title", text: "📘 상세 종합심리 리포트" }),
+      el("p", { class: "sub", text: `비비킴 선생님이 ${item.nickname}님의 결과를 바탕으로 정리한 총망라 리포트입니다 (${item.report_text.length.toLocaleString()}자).` }),
+      el("div", { class: "report-body", text: item.report_text })
+    ]);
+    const row = el("div", { class: "btn-row", style: "margin-top:12px;" }, [
+      el("button", {
+        class: "btn btn-ghost btn-sm",
+        text: "📋 리포트 복사",
+        onClick: async (e) => {
+          await copyText(item.report_text);
+          e.target.textContent = "✅ 복사했어요";
+          setTimeout(() => { e.target.textContent = "📋 리포트 복사"; }, 1800);
+        }
+      }),
+      el("button", {
+        class: "btn btn-ghost btn-sm",
+        text: "💾 .txt 저장",
+        onClick: () => saveTextFile(`심리상담_pretest100_${item.nickname}_상세리포트.txt`, item.report_text)
+      })
+    ]);
+    rcard.appendChild(row);
+    box.appendChild(rcard);
+  }
+
+  /* 챕터 카드 이미지 */
+  const chapters = [
+    { key: "tci", label: "Ch.1 TCI 기질·성격" },
+    { key: "mbti", label: "Ch.2 MBTI 성향" },
+    { key: "love", label: "Ch.3 사랑의 언어" },
+    { key: "clinical", label: "Ch.4 불안·우울 소견" }
+  ];
+  let activeCh = chapters[0].key;
+  const chTabs = el("div", { class: "chip-row", style: "margin-bottom:12px;" });
+  const chImg = el("img", { style: "width:100%;border-radius:16px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,0.06);display:block;" });
+  const refreshChapter = () => {
+    Array.from(chTabs.children).forEach((btn, idx) => {
+      btn.className = `chip ${chapters[idx].key === activeCh ? "active" : ""}`;
+    });
+    chImg.src = drawChapterCard(activeCh, item, insights);
+  };
+  chapters.forEach((ch) => {
+    chTabs.appendChild(el("button", {
+      class: `chip ${ch.key === activeCh ? "active" : ""}`,
+      text: ch.label,
+      onClick: () => { activeCh = ch.key; refreshChapter(); }
+    }));
+  });
+  chImg.src = drawChapterCard(activeCh, item, insights);
+
+  box.appendChild(el("div", { class: "card" }, [
+    el("h3", { class: "card-title", text: "🖼️ 챕터별 카드형 결과지 (이미지)" }),
+    el("p", { class: "sub", text: "챕터 버튼을 누르면 해석이 담긴 카드 이미지로 바뀝니다. 이미지를 길게 눌러 저장하거나 아래 버튼을 쓰세요." }),
+    chTabs,
+    chImg,
+    el("button", {
+      class: "btn btn-primary",
+      style: "margin-top:12px;",
+      text: "📥 이 챕터 카드 이미지 저장하기",
+      onClick: () => {
+        const link = document.createElement("a");
+        link.download = `심리상담_pretest100_${item.nickname}_${activeCh}.png`;
+        link.href = drawChapterCard(activeCh, item, insights);
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      }
+    })
+  ]));
+
+  /* TCI */
+  const tciGrid = el("div", { class: "metric-grid two" });
+  [
+    ["자극추구 (NS)", tci.NS, "새로운 경험·호기심·자유로움"],
+    ["위험회피 (HA)", tci.HA, "신중함·예민함·안전 추구"],
+    ["사회적 민감성 (RD)", tci.RD, "타인 공감·인정 욕구·관계 지향"],
+    ["인내력 (PS)", tci.PS, "끈기·성취욕·완벽주의 경향"],
+    ["자율성 (SD · 성격)", tci.SD, "자기 주도성·목표 조절력"],
+    ["연대감 (CO · 성격)", tci.CO, "타인 배려·수용·협동심"]
+  ].forEach(([name, val, desc]) => {
+    tciGrid.appendChild(el("div", { class: "metric-box" }, [
+      el("div", { class: "metric-head" }, [
+        el("span", { text: name }),
+        el("span", { class: "metric-score", text: `${val}% (${bandLabel(val)})` })
+      ]),
+      el("div", { class: "bar-track" }, [el("div", { class: "bar-fill", style: `width:${val}%` })]),
+      el("p", { class: "metric-desc", text: desc })
+    ]));
+  });
+  box.appendChild(el("div", { class: "card" }, [
+    el("h3", { class: "card-title", text: "1. TCI 기질·성격 지표" }),
+    el("p", { class: "sub", text: "타고난 기질 4가지(NS·HA·RD·PS)와 성숙도를 보는 성격 2가지(SD·CO)입니다." }),
+    tciGrid
+  ]));
+
+  /* MBTI */
+  const mbtiGrid = el("div", { class: "metric-grid two" });
+  [
+    ["외향(E) vs 내향(I)", mbtiAxes.E, mbti[0]],
+    ["직관(N) vs 감각(S)", mbtiAxes.N, mbti[1]],
+    ["사고(T) vs 감정(F)", mbtiAxes.T, mbti[2]],
+    ["판단(J) vs 인식(P)", mbtiAxes.J, mbti[3]]
+  ].forEach(([label, val, letter]) => {
+    mbtiGrid.appendChild(el("div", { class: "metric-box" }, [
+      el("div", { class: "metric-head" }, [
+        el("span", { text: label }),
+        el("span", { class: "metric-score", text: `${letter} (${val}%)` })
+      ]),
+      el("div", { class: "bar-track" }, [el("div", { class: "bar-fill warm", style: `width:${val}%` })])
+    ]));
+  });
+  box.appendChild(el("div", { class: "card" }, [
+    el("h3", { class: "card-title", text: "2. MBTI 4지표" }),
+    mbtiGrid
+  ]));
+
+  /* 사랑의 언어 */
+  const llList = [
+    ["💬 인정하는 말", scores.loveLang.word, "칭찬·격려·진심 어린 언어적 표현"],
+    ["🕰️ 함께하는 시간", scores.loveLang.time, "온전한 집중·대화·같이 보내는 시간"],
+    ["🎁 선물", scores.loveLang.gift, "기억하고 챙겨주는 마음의 증표"],
+    ["🤝 도움의 손길", scores.loveLang.act, "실질적인 배려·일 거들어주기"],
+    ["🫂 스킨십", scores.loveLang.touch, "토닥임·하이파이브·따뜻한 접촉"]
+  ].sort((a, b) => b[1] - a[1]);
+  const llGrid = el("div", { class: "metric-grid two" });
+  llList.forEach(([label, val, desc], idx) => {
+    llGrid.appendChild(el("div", { class: "metric-box" }, [
+      el("div", { class: "metric-head" }, [
+        el("span", { text: idx === 0 ? `${label} (1순위)` : idx === 1 ? `${label} (2순위)` : label }),
+        el("span", { class: "metric-score", text: `${val}%` })
+      ]),
+      el("div", { class: "bar-track" }, [el("div", { class: "bar-fill warm", style: `width:${val}%` })]),
+      el("p", { class: "metric-desc", text: desc })
+    ]));
+  });
+  box.appendChild(el("div", { class: "card" }, [
+    el("h3", { class: "card-title", text: "3. 5가지 사랑의 언어 (정서적 소통 코드)" }),
+    el("p", { class: "sub", text: `가장 잘 통하는 1순위는 '${llList[0][0].slice(3)}', 2순위는 '${llList[1][0].slice(3)}'입니다.` }),
+    llGrid
+  ]));
+
+  /* STAI · 우울 */
+  const clinicalGrid = el("div", { class: "metric-grid" });
+  [
+    ["STAI 상태불안 (State Anxiety · 7문항)", stai.state, "bar-fill indigo", "현재 시점의 일시적 긴장·자율신경계 각성 수준"],
+    ["STAI 특성불안 (Trait Anxiety · 7문항)", stai.trait, "bar-fill indigo", "타고나거나 누적된 기저 예기불안·위험 경계 성향"],
+    ["우울척도 종합 (BDI/PHQ-9 기반 · 16문항)", depression, "bar-fill amber", "정서·인지·신체화·무쾌감 4개 하위 요인 통합 지수"]
+  ].forEach(([label, val, cls, desc]) => {
+    clinicalGrid.appendChild(el("div", { class: "metric-box" }, [
+      el("div", { class: "metric-head" }, [
+        el("span", { text: label }),
+        el("span", { class: "metric-score", text: `${val}% · ${clinicalBand(val)}` })
+      ]),
+      el("div", { class: "bar-track" }, [el("div", { class: cls, style: `width:${val}%` })]),
+      el("p", { class: "metric-desc", text: desc })
+    ]));
+  });
+  const subGrid = el("div", { class: "metric-grid two", style: "margin-top:12px;" });
+  [
+    ["정서적 우울·공허", depSub.emo],
+    ["인지적 자책·결정곤란", depSub.cog],
+    ["신체화·수면·피로", depSub.som],
+    ["무쾌감·흥미 저하", depSub.an]
+  ].forEach(([label, val]) => {
+    subGrid.appendChild(el("div", { class: "metric-box" }, [
+      el("div", { class: "metric-head" }, [
+        el("span", { text: label }),
+        el("span", { class: "metric-score", text: `${val}% (${bandLabel(val)})` })
+      ]),
+      el("div", { class: "bar-track" }, [el("div", { class: "bar-fill amber", style: `width:${val}%` })])
+    ]));
+  });
+  box.appendChild(el("div", { class: "card" }, [
+    el("h3", { class: "card-title", text: "4. STAI 불안척도 & 우울척도 심층 프로파일 (30문항)" }),
+    el("p", { class: "sub", text: "이 검사는 선별용이며 진단이 아닙니다. 점수가 높게 나온 영역은 생활 점검과 상담의 참고 자료로 쓰세요." }),
+    clinicalGrid,
+    el("p", { class: "sub", style: "margin-top:14px;margin-bottom:6px;font-weight:600;", text: "우울척도 4대 하위 요인 분해" }),
+    subGrid
+  ]));
+
+  /* 해석 가이드 */
+  const counselBox = el("div", { class: "counsel-box" });
+  insights.lines.forEach((t) => counselBox.appendChild(el("p", { text: "• " + t })));
+  counselBox.appendChild(el("h4", { text: "💬 소통할 때" }));
+  counselBox.appendChild(el("p", { text: insights.commTip }));
+  counselBox.appendChild(el("h4", { text: "🩺 불안·우울 소견" }));
+  counselBox.appendChild(el("p", { text: insights.mentalTip }));
+  box.appendChild(el("div", { class: "card" }, [
+    el("h3", { class: "card-title", text: "5. 지표 기반 심층 해석 & 소통 가이드" }),
+    counselBox
+  ]));
+
+  return box;
+}
+
+/* 참여자용: 결과지 + 결과 코드 안내 */
+function renderMemberResult(item) {
+  const wrap = el("div");
+  wrap.appendChild(renderReport(item, false));
+
+  const code = item.result_code || "";
+  const card = el("div", { class: "card" }, [
+    el("h3", { class: "card-title", text: "💌 더 자세한 리포트 받기" }),
+    el("p", { class: "sub", text: "아래 결과 코드를 복사해 비비킴 선생님께 카톡으로 보내 주세요. 선생님이 5,000자 분량의 상세 종합심리 리포트(소통방법·우울·불안 이기는 방법 포함)를 만들어 여기로 보내 드립니다." }),
+    el("div", { class: "code-box", text: code })
+  ]);
+  const row = el("div", { class: "btn-row" }, [
+    el("button", {
+      class: "btn btn-warm btn-sm",
+      text: "📋 내 결과 코드 복사",
+      onClick: async (e) => {
+        await copyText(code);
+        e.target.textContent = "✅ 복사했어요 — 카톡에 붙여넣기";
+        setTimeout(() => { e.target.textContent = "📋 내 결과 코드 복사"; }, 2200);
+      }
+    }),
+    el("button", {
+      class: "btn btn-ghost btn-sm",
+      text: "🔄 처음부터 다시 검사",
+      onClick: () => {
+        state.mySubmission = null;
+        state.testStep = "intro";
+        state.qIdx = 0;
+        state.answers = Array(QUESTIONS.length).fill(null);
+        render();
+      }
+    })
+  ]);
+  card.appendChild(row);
+  wrap.appendChild(card);
+  return wrap;
+}
+
+/* ---------- 캔버스 카드 ---------- */
+function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+  let cur = "";
+  let cy = y;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === "\n") {
+      ctx.fillText(cur, x, cy);
+      cur = "";
+      cy += lineHeight;
+      continue;
+    }
+    const test = cur + ch;
+    if (ctx.measureText(test).width > maxWidth && cur.length > 0) {
+      ctx.fillText(cur, x, cy);
+      cur = ch;
+      cy += lineHeight;
+    } else {
+      cur = test;
+    }
+  }
+  if (cur.trim()) {
+    ctx.fillText(cur, x, cy);
+    cy += lineHeight;
+  }
+  return cy;
+}
+
+function drawChapterCard(chapterKey, item, insights) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 900;
+  canvas.height = 1260;
+  const ctx = canvas.getContext("2d");
+
+  const theme = {
+    tci: { accent: "#2E6F5E", soft: "#E7F1ED", title: "Chapter 1 · TCI 기질·성격 프로파일" },
+    mbti: { accent: "#C96A42", soft: "#FBECE5", title: "Chapter 2 · MBTI 성향 & 소통 코드" },
+    love: { accent: "#B85C7A", soft: "#FAEDF1", title: "Chapter 3 · 5가지 사랑의 언어" },
+    clinical: { accent: "#3F51B5", soft: "#ECEFFA", title: "Chapter 4 · STAI 불안 & 우울 심층 소견" }
+  }[chapterKey] || { accent: "#2E6F5E", soft: "#E7F1ED", title: "심리상담 pre-test 100" };
+
+  ctx.fillStyle = "#FAF7F2";
+  ctx.fillRect(0, 0, 900, 1260);
+
+  ctx.fillStyle = "#FFFFFF";
+  ctx.strokeStyle = "#E5DDD0";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(36, 36, 828, 1188, 32);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = theme.soft;
+  ctx.beginPath();
+  ctx.roundRect(76, 76, 520, 44, 22);
+  ctx.fill();
+  ctx.fillStyle = theme.accent;
+  ctx.font = "bold 22px sans-serif";
+  ctx.fillText(theme.title, 98, 106);
+
+  ctx.fillStyle = "#70665C";
+  ctx.font = "20px sans-serif";
+  ctx.fillText("심리상담 pre-test 100", 565, 105);
+
+  ctx.fillStyle = "#221E1A";
+  ctx.font = "bold 42px sans-serif";
+  ctx.fillText(`${item.nickname}님 (${item.age_group})`, 76, 178);
+
+  const drawBarList = (rows, startY, barColor) => {
+    let y = startY;
+    rows.forEach(([label, val, sub]) => {
+      ctx.fillStyle = "#221E1A";
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText(label, 76, y);
+      ctx.fillStyle = barColor;
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText(`${val}%`, 755, y);
+
+      ctx.fillStyle = "#EFE9DF";
+      ctx.beginPath();
+      ctx.roundRect(76, y + 14, 748, 16, 8);
+      ctx.fill();
+
+      ctx.fillStyle = barColor;
+      ctx.beginPath();
+      ctx.roundRect(76, y + 14, Math.max(20, (748 * val) / 100), 16, 8);
+      ctx.fill();
+
+      if (sub) {
+        ctx.fillStyle = "#70665C";
+        ctx.font = "19px sans-serif";
+        ctx.fillText(sub, 76, y + 54);
+        y += 88;
+      } else {
+        y += 66;
+      }
+    });
+    return y;
+  };
+
+  let boxTop = 760;
+  let boxTitle = "✨ 상세 해석";
+  let bodyLines = [];
+
+  if (chapterKey === "tci") {
+    const t = item.scores.tci;
+    const endY = drawBarList([
+      ["자극추구 (NS)", t.NS, `새로운 경험·호기심 (${bandLabel(t.NS)})`],
+      ["위험회피 (HA)", t.HA, `신중함·예민함·안전 추구 (${bandLabel(t.HA)})`],
+      ["사회적 민감성 (RD)", t.RD, `타인 공감·인정 욕구 (${bandLabel(t.RD)})`],
+      ["인내력 (PS)", t.PS, `끈기·성취욕 (${bandLabel(t.PS)})`],
+      ["자율성 (SD · 성격)", t.SD, `자기 주도성·조절력 (${bandLabel(t.SD)})`],
+      ["연대감 (CO · 성격)", t.CO, `배려·수용·협동심 (${bandLabel(t.CO)})`]
+    ], 245, theme.accent);
+    boxTop = endY + 10;
+    boxTitle = "🔍 기질·성격 심층 해석";
+    bodyLines = insights.lines;
+  } else if (chapterKey === "mbti") {
+    const m = item.scores.mbti;
+    const ax = item.scores.mbtiAxes;
+    ctx.fillStyle = theme.soft;
+    ctx.beginPath();
+    ctx.roundRect(76, 215, 220, 82, 20);
+    ctx.fill();
+    ctx.fillStyle = theme.accent;
+    ctx.font = "bold 46px sans-serif";
+    ctx.fillText(m, 128, 272);
+
+    ctx.fillStyle = "#70665C";
+    ctx.font = "22px sans-serif";
+    ctx.fillText("네 가지 심리 선호 경향 지표", 320, 265);
+
+    const endY = drawBarList([
+      ["외향(E) vs 내향(I)", ax.E, `${m[0]} 우세 · 에너지 충전 방향`],
+      ["직관(N) vs 감각(S)", ax.N, `${m[1]} 우세 · 정보 인식 및 상상 방식`],
+      ["사고(T) vs 감정(F)", ax.T, `${m[2]} 우세 · 판단 기준과 대화 코드`],
+      ["판단(J) vs 인식(P)", ax.J, `${m[3]} 우세 · 일상 계획과 유연성`]
+    ], 355, theme.accent);
+    boxTop = endY + 25;
+    boxTitle = "💬 MBTI 기반 맞춤 소통 가이드";
+    bodyLines = [insights.commTip];
+  } else if (chapterKey === "love") {
+    const ll = item.scores.loveLang || { word: 50, time: 50, gift: 50, act: 50, touch: 50 };
+    const sorted = [
+      ["💬 인정하는 말", ll.word, "구체적인 칭찬·격려·따뜻한 말 표현"],
+      ["🕰️ 함께하는 시간", ll.time, "온전한 집중·대화·나란히 보내는 시간"],
+      ["🎁 선물", ll.gift, "취향을 기억하고 건네는 마음의 증표"],
+      ["🤝 도움의 손길", ll.act, "실질적인 배려·옆에서 일 거들어주기"],
+      ["🫂 스킨십", ll.touch, "토닥임·하이파이브·따뜻한 접촉"]
+    ].sort((a, b) => b[1] - a[1]);
+    sorted[0][0] += " ★1순위";
+    sorted[1][0] += " ★2순위";
+
+    const endY = drawBarList(sorted, 245, theme.accent);
+    boxTop = endY + 20;
+    boxTitle = `💗 제1 사랑의 언어: ${sorted[0][0].replace(" ★1순위", "")}`;
+    bodyLines = [
+      `이 검사에서 가장 크게 마음을 여는 소통 방식은 '${sorted[0][0].replace(" ★1순위", "")}'(${sorted[0][1]}%)이며, 다음은 '${sorted[1][0].replace(" ★2순위", "")}'(${sorted[1][1]}%)입니다.`,
+      insights.commTip
+    ];
+  } else {
+    const st = item.scores.stai;
+    const dp = item.scores.depression;
+    const sub = item.scores.depSub || { emo: dp, cog: dp, som: dp, an: dp };
+    const endY = drawBarList([
+      ["STAI 상태불안", st.state, `현재 시점의 긴장 (${clinicalBand(st.state)})`],
+      ["STAI 특성불안", st.trait, `평소 기질의 예민함 (${clinicalBand(st.trait)})`],
+      ["우울척도 종합", dp, `정서·인지·신체화·무쾌감 통합 (${clinicalBand(dp)})`],
+      ["정서적 우울", sub.emo, `공허감·가라앉음 (${bandLabel(sub.emo)})`],
+      ["인지적 자책", sub.cog, `자기비난·결정곤란 (${bandLabel(sub.cog)})`],
+      ["신체화·무쾌감", Math.round((sub.som + sub.an) / 2), `수면·피로·흥미 저하 (${bandLabel(Math.round((sub.som + sub.an) / 2))})`]
+    ], 245, theme.accent);
+    boxTop = endY + 15;
+    boxTitle = "🩺 불안·우울 심층 소견";
+    bodyLines = [insights.mentalTip];
+  }
+
+  const boxHeight = Math.max(240, 1184 - boxTop);
+  ctx.fillStyle = "#F4EFE6";
+  ctx.beginPath();
+  ctx.roundRect(76, boxTop, 748, boxHeight, 22);
+  ctx.fill();
+
+  ctx.fillStyle = theme.accent;
+  ctx.font = "bold 25px sans-serif";
+  ctx.fillText(boxTitle, 106, boxTop + 48);
+
+  ctx.fillStyle = "#221E1A";
+  ctx.font = "22px sans-serif";
+  let ty = boxTop + 92;
+  bodyLines.forEach((line) => {
+    if (ty < 1165) {
+      ty = wrapCanvasText(ctx, "• " + line, 106, ty, 688, 32) + 10;
+    }
+  });
+
+  return canvas.toDataURL("image/png");
+}
+
+/* ---------- 검사 진행 ---------- */
+function renderTestFlow() {
+  const wrap = el("div");
+  if (state.testStep === "intro") {
+    const nameInput = el("input", { type: "text", placeholder: "예: 민수 (또는 이름/별명)" });
+    nameInput.value = state.nickname;
+    nameInput.addEventListener("input", (e) => { state.nickname = e.target.value; });
+
+    const ages = ["초등학생", "청소년(중·고등)", "성인"];
+    const ageRow = el("div", { class: "chip-row" });
+    ages.forEach((a) => {
+      ageRow.appendChild(el("button", {
+        class: `chip ${state.ageGroup === a ? "active" : ""}`,
+        text: a,
+        onClick: () => { state.ageGroup = a; render(); }
+      }));
+    });
+
+    wrap.appendChild(el("div", { class: "card" }, [
+      el("h2", { class: "card-title", text: "심리상담 pre-test 100" }),
+      el("p", { class: "sub", text: "총 100문항 · 약 9~10분. 정답이 있는 검사가 아니니 평소 내 모습과 요즘 기분에 가장 가까운 쪽을 솔직하게 골라 주세요. 완료하면 결과지를 바로 볼 수 있어요." }),
+      el("div", { class: "field" }, [el("label", { text: "이름 또는 별명" }), nameInput]),
+      el("div", { class: "field" }, [el("label", { text: "연령대" }), ageRow]),
+      el("button", {
+        class: "btn btn-primary",
+        text: "검사 시작하기 →",
+        onClick: () => {
+          if (!state.nickname.trim()) state.nickname = "응답자";
+          state.testStep = "quiz";
+          state.qIdx = 0;
+          render();
+        }
+      })
+    ]));
+    return wrap;
+  }
+
+  if (state.testStep === "quiz") {
+    const q = QUESTIONS[state.qIdx];
+    const pctv = Math.round(((state.qIdx + 1) / QUESTIONS.length) * 100);
+    const card = el("div", { class: "card" }, [
+      el("div", { class: "progress-wrap" }, [
+        el("div", { class: "progress-meta" }, [
+          el("span", { text: `${state.qIdx + 1} / ${QUESTIONS.length}` }),
+          el("span", { text: `${pctv}%` })
+        ]),
+        el("div", { class: "progress-bar" }, [el("div", { class: "progress-fill", style: `width:${pctv}%` })])
+      ]),
+      el("span", { class: "q-tag", text: `문항 ${state.qIdx + 1}` }),
+      el("h3", { class: "q-text", text: q.text })
+    ]);
+
+    const opts = el("div", { class: "likert" });
+    LIKERT_LABELS.forEach((opt) => {
+      const selected = state.answers[state.qIdx] === opt.v;
+      opts.appendChild(el("button", {
+        class: `likert-btn ${selected ? "selected" : ""}`,
+        onClick: () => {
+          state.answers[state.qIdx] = opt.v;
+          if (state.qIdx < QUESTIONS.length - 1) {
+            state.qIdx += 1;
+            window.scrollTo(0, 0);
+            render();
+          } else {
+            submitQuiz();
+          }
+        }
+      }, [el("span", { text: opt.label })]));
+    });
+    card.appendChild(opts);
+
+    const navRow = el("div", { class: "btn-row" });
+    if (state.qIdx > 0) {
+      navRow.appendChild(el("button", {
+        class: "btn btn-ghost btn-sm",
+        text: "← 이전 문항",
+        onClick: () => { state.qIdx -= 1; render(); }
+      }));
+    }
+    card.appendChild(navRow);
+    wrap.appendChild(card);
+    return wrap;
+  }
+
+  if (state.testStep === "done") {
+    const code = state.mySubmission ? state.mySubmission.result_code : "";
+    wrap.appendChild(el("div", { class: "card" }, [
+      el("h2", { class: "card-title", text: "🎉 검사가 완료되었어요!" }),
+      el("p", { class: "sub", text: "아래 결과 코드를 복사해 비비킴 선생님께 보내 주세요. 더 자세한 5,000자 종합 리포트를 받을 수 있어요." }),
+      el("div", { class: "code-box", text: code })
+    ]));
+    return wrap;
+  }
+  return wrap;
+}
+
+function submitQuiz() {
+  const scores = computeScores(state.answers);
+  const resultCode = encodeResultCode(state.nickname, state.ageGroup, state.answers);
+  const local = {
+    nickname: state.nickname || "응답자",
+    age_group: state.ageGroup,
+    answers: state.answers.slice(),
+    scores,
+    result_code: resultCode,
+    revealed: true,
+    report_text: ""
+  };
+  state.mySubmission = local;
+  state.testStep = "done";
+  if (isAdmin()) state.view = "admin";
+  window.scrollTo(0, 0);
+  render();
+
+  if (state.hasBackend) {
+    fetch("api/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        nickname: local.nickname,
+        age_group: local.age_group,
+        answers: local.answers,
+        scores,
+        result_code: resultCode
+      })
+    }).then((res) => {
+      if (res.ok) return loadSession(true);
+    }).catch(() => {});
+  }
+}
+
+/* ---------- 어드민 ---------- */
+function currentTarget() {
+  if (state.targetKind === "submission") {
+    return state.submissions.find((s) => s.id === state.selectedSubId) || null;
+  }
+  return state.decoded;
+}
+
+function renderReportStudio(item) {
+  const card = el("div", { class: "card" }, [
+    el("h3", { class: "card-title", text: "📝 5,000자 상세 종합심리 리포트" }),
+    el("p", { class: "sub", text: `${item.nickname}님(${item.age_group})의 TCI 6척도·MBTI 4지표·사랑의 언어 순위·STAI 상태/특성불안·우울 4대 하위요인·일관성을 실제 점수 구간별로 조합해 서술형 리포트를 만듭니다.` })
+  ]);
+
+  const info = el("p", { class: "sub", style: "margin:8px 0 0;" });
+  if (state.reportText && state.reportTarget) {
+    info.textContent = `${state.reportTarget} · ${state.reportText.length.toLocaleString()}자${state.reportInfo ? " · " + state.reportInfo : ""}`;
+  }
+  const actions = el("div", { class: "btn-row", style: "margin-top:12px;" });
+
+  if (!state.reportBusy) {
+    actions.appendChild(el("button", {
+      class: "btn btn-primary",
+      style: "width:auto;",
+      text: state.reportText ? "🔁 리포트 다시 생성" : "📝 5,000자 리포트 생성",
+      onClick: () => {
+        state.reportBusy = true;
+        render();
+        setTimeout(() => {
+          const text = makeReport(item);
+          state.reportText = text;
+          state.reportTarget = `${item.nickname}님 결과`;
+          state.reportInfo = "";
+          state.reportBusy = false;
+          render();
+        }, 30);
+      }
+    }));
+  } else {
+    actions.appendChild(el("p", { class: "sub", text: "리포트를 작성하는 중입니다…" }));
+  }
+  card.appendChild(actions);
+  card.appendChild(info);
+
+  if (state.reportText) {
+    const area = el("textarea", { class: "report-area", rows: "14" });
+    area.value = state.reportText;
+    area.addEventListener("input", (e) => {
+      state.reportText = e.target.value;
+      state.reportInfo = "직접 수정함";
+    });
+    card.appendChild(el("div", { class: "field", style: "margin-top:12px;" }, [
+      el("label", { text: `리포트 본문 (${state.reportText.length.toLocaleString()}자 · 여기서 바로 고칠 수 있어요)` }),
+      area
+    ]));
+
+    const row = el("div", { class: "btn-row" });
+    row.appendChild(el("button", {
+      class: "btn btn-ghost btn-sm",
+      text: "📋 복사",
+      onClick: async (e) => {
+        await copyText(state.reportText);
+        e.target.textContent = "✅ 복사됨";
+        setTimeout(() => { e.target.textContent = "📋 복사"; }, 1800);
+      }
+    }));
+    row.appendChild(el("button", {
+      class: "btn btn-ghost btn-sm",
+      text: "💾 .txt 저장",
+      onClick: () => saveTextFile(`심리상담_pretest100_${item.nickname}_상세리포트.txt`, state.reportText)
+    }));
+    if (item.id) {
+      row.appendChild(el("button", {
+        class: "btn btn-warm btn-sm",
+        text: "📨 참여자에게 전달(공개)",
+        onClick: async (e) => {
+          const btn = e.target;
+          btn.disabled = true;
+          btn.textContent = "전달 중…";
+          try {
+            const res = await fetch("api/report", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ id: item.id, report_text: state.reportText })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.ok) throw new Error(data.error || "전달 실패");
+            btn.textContent = "✅ 참여자 화면에 전달됨";
+            await loadSession(true);
+            setTimeout(() => { btn.textContent = "📨 참여자에게 전달(공개)"; btn.disabled = false; }, 2000);
+          } catch (err) {
+            btn.textContent = "⚠️ 전달 실패 — 다시 시도";
+            btn.disabled = false;
+          }
+        }
+      }));
+    } else {
+      row.appendChild(el("span", { class: "notice", style: "margin:0;", text: "웹 참여자는 앱으로 전달되지 않으니 복사·.txt로 카톡에 보내 주세요." }));
+    }
+    card.appendChild(row);
+  }
+  return card;
+}
+
+function renderSubmissionView(item) {
+  const wrap = el("div");
+  const head = el("div", { class: "card" }, [
+    el("h3", { class: "card-title", text: `👤 ${item.nickname} (${item.age_group})` }),
+    el("p", { class: "sub", text: `응답 ${new Date((item.created_at || 0) * 1000).toLocaleString("ko-KR")} · ${item.scores.mbti} · 신뢰도 ${item.scores.consistency ?? 85}%` })
+  ]);
+  const note = el("textarea", { placeholder: "이 참여자에게 함께 남길 한마디 (선택)" });
+  note.value = item.owner_note || "";
+  head.appendChild(el("div", { class: "field" }, [el("label", { text: "한마디 메모" }), note]));
+  head.appendChild(el("div", { class: "btn-row" }, [
+    el("button", {
+      class: "btn btn-ghost btn-sm",
+      text: "💾 메모 저장",
+      onClick: async () => {
+        await fetch("api/reveal", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: item.id, revealed: true, owner_note: note.value })
+        });
+        await loadSession(true);
+      }
+    })
+  ]));
+  wrap.appendChild(head);
+  wrap.appendChild(renderReportStudio(item));
+  if (item.report_text) {
+    wrap.appendChild(el("div", { class: "card" }, [
+      el("h3", { class: "card-title", text: "📘 현재 참여자 화면에 공개된 리포트" }),
+      el("p", { class: "sub", text: `${item.report_text.length.toLocaleString()}자` }),
+      el("div", { class: "report-body", text: item.report_text })
+    ]));
+  }
+  wrap.appendChild(renderReport(item, true));
+  return wrap;
+}
+
+function renderDecodeView() {
+  const wrap = el("div");
+  const ta = el("textarea", { placeholder: "GM5- 로 시작하는 결과 코드를 붙여넣으세요 (카톡으로 받은 코드 그대로)" });
+  if (state.decoded) ta.value = state.decoded.result_code;
+  const errBox = el("p", { class: "sub", style: "color:var(--warm);margin-top:8px;" });
+
+  wrap.appendChild(el("div", { class: "card" }, [
+    el("h2", { class: "card-title", text: "결과 코드 해석 · 리포트 발행" }),
+    el("p", { class: "sub", text: "웹(카톡 링크)에서 검사한 참여자가 보내온 GM5- 코드를 붙여넣으면 전체 점수를 복원해 5,000자 리포트까지 만들 수 있어요." }),
+    el("div", { class: "field" }, [ta]),
+    el("button", {
+      class: "btn btn-primary",
+      text: "코드 해석하기",
+      onClick: () => {
+        try {
+          state.decoded = decodeResultCode(ta.value);
+          state.reportText = "";
+          state.reportTarget = null;
+          state.reportInfo = "";
+          state.targetKind = "decoded";
+          errBox.textContent = "";
+          render();
+        } catch (err) {
+          errBox.textContent = err.message || "코드를 읽을 수 없어요.";
+        }
+      }
+    }),
+    errBox
+  ]));
+
+  if (state.decoded) {
+    wrap.appendChild(renderReportStudio(state.decoded));
+    wrap.appendChild(renderReport(state.decoded, true));
+  }
+  return wrap;
+}
+
+function renderAdmin() {
+  const wrap = el("div");
+
+  /* 참여자 목록 */
+  const listCard = el("div", { class: "card" }, [
+    el("h2", { class: "card-title", text: `🗂 피클 참여자 결과함 (${state.submissions.length})` }),
+    el("p", { class: "sub", text: "이 목록은 비비킴님 화면에만 보입니다. 참여자에게는 자기 결과만 보여요." })
+  ]);
+  if (!state.submissions.length) {
+    listCard.appendChild(el("p", { class: "sub", text: "아직 앱으로 들어온 참여자가 없습니다. 웹(카톡 링크) 참여자는 아래 '결과 코드 해석'에서 코드로 불러올 수 있어요." }));
+  } else {
+    state.submissions.forEach((s) => {
+      const isSel = state.targetKind === "submission" && state.selectedSubId === s.id;
+      listCard.appendChild(el("div", {
+        class: `sub-item ${isSel ? "active" : ""}`,
+        onClick: () => {
+          state.selectedSubId = s.id;
+          state.targetKind = "submission";
+          state.reportText = s.report_text || "";
+          state.reportTarget = s.report_text ? `${s.nickname}님 결과` : null;
+          state.reportInfo = s.report_text ? "이미 전달된 리포트" : "";
+          render();
+        }
+      }, [
+        el("div", { class: "sub-item-head" }, [
+          el("span", { text: `${s.nickname} (${s.age_group}) · ${s.scores.mbti}` }),
+          el("span", { class: `status-dot ${s.report_text ? "done" : ""}`, text: s.report_text ? "리포트 전달됨" : "리포트 미전달" })
+        ])
+      ]));
+    });
+  }
+  wrap.appendChild(listCard);
+
+  const sel = state.targetKind === "submission" ? state.submissions.find((s) => s.id === state.selectedSubId) : null;
+  if (sel) wrap.appendChild(renderSubmissionView(sel));
+  else wrap.appendChild(renderDecodeView());
+
+  if (state.targetKind === "submission") {
+    const back = el("button", {
+      class: "btn btn-ghost btn-sm",
+      text: "↩ 결과 코드로 리포트 만들기",
+      onClick: () => {
+        state.targetKind = "decoded";
+        state.selectedSubId = null;
+        state.reportText = "";
+        state.reportTarget = null;
+        render();
+      }
+    });
+    wrap.insertBefore(el("div", { style: "margin-bottom:12px;" }, [back]), wrap.firstChild.nextSibling);
+  }
+  return wrap;
+}
+
+/* ---------- 렌더 ---------- */
+function isAdmin() {
+  return state.hasBackend ? state.role === "owner" : state.webAdmin;
+}
+
+function render() {
+  const root = document.getElementById("appRoot");
+  root.innerHTML = "";
+  const pill = document.getElementById("rolePill");
+  const tabs = document.getElementById("ownerTabs");
+  const admin = isAdmin();
+
+  if (admin) {
+    pill.textContent = state.hasBackend ? "내 화면(어드민)" : "웹 어드민";
+    tabs.classList.remove("hidden");
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.view === state.view);
+    });
+    if (state.view === "test") root.appendChild(renderTestFlow());
+    else root.appendChild(renderAdmin());
+    return;
+  }
+
+  pill.textContent = "참여자";
+  tabs.classList.add("hidden");
+  if (state.mySubmission) {
+    root.appendChild(renderMemberResult(state.mySubmission));
+  } else {
+    root.appendChild(renderTestFlow());
+  }
+}
+
+async function loadSession(silent) {
+  if (STATIC_ONLY) {
+    state.hasBackend = false;
+    state.isViewOnly = true;
+    render();
+    return;
+  }
+  try {
+    const res = await fetch("api/session", { cache: "no-store" });
+    if (!res.ok) throw new Error("no backend");
+    const data = await res.json();
+    state.hasBackend = true;
+    state.role = data.role === "owner" ? "owner" : "member";
+    if (state.role === "owner") {
+      state.submissions = data.submissions || [];
+      if (!state.selectedSubId && state.submissions.length) state.selectedSubId = state.submissions[0].id;
+    } else {
+      state.submissions = [];
+    }
+    if (data.my_submission) state.mySubmission = data.my_submission;
+  } catch (e) {
+    state.hasBackend = false;
+    state.isViewOnly = true;
+  }
+  render();
+}
+
+/* 시작 */
+(function init() {
+  try {
+    const params = new URLSearchParams(location.search);
+    if (params.get("admin") === "bibi") state.webAdmin = true;
+  } catch (e) {}
+  if (!state.webAdmin) state.view = "admin";
+
+  document.querySelectorAll(".tab-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      state.view = b.dataset.view || "admin";
+      render();
+    });
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return;
+    if (!state.hasBackend) return;
+    if (state.testStep === "quiz" && !state.mySubmission) return;
+    loadSession(true);
+  });
+
+  loadSession();
+})();
+
+</script>
+</body>
+</html>
