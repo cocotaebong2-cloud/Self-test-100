@@ -1051,28 +1051,26 @@ function el(tag, attrs = {}, children = []) {
 }
 
 function copyText(text) {
+  // 앱 화면(안드로이드·아이폰)에서는 최신 클립보드 기능이 막혀 있으므로
+  // 예전 방식(선택 + execCommand)만 쓰고, 실패해도 화면의 글자를 길게 눌러 복사할 수 있게 둔다.
   return new Promise((resolve) => {
-    const done = () => resolve(true);
     try {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(done).catch(() => fallback());
-        return;
-      }
-    } catch (e) {}
-    fallback();
-    function fallback() {
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.left = "-9999px";
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
-      } catch (e) {}
-      resolve(true);
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "readonly");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      ta.remove();
+      resolve(!!ok);
+    } catch (e) {
+      resolve(false);
     }
   });
 }
@@ -1114,9 +1112,9 @@ function renderReport(item, isAdminView) {
         class: "btn btn-ghost btn-sm",
         text: "📋 리포트 복사",
         onClick: async (e) => {
-          await copyText(item.report_text);
-          e.target.textContent = "✅ 복사했어요";
-          setTimeout(() => { e.target.textContent = "📋 리포트 복사"; }, 1800);
+          const ok = await copyText(item.report_text);
+          e.target.textContent = ok ? "✅ 복사했어요" : "본문을 길게 눌러 복사해 주세요";
+          setTimeout(() => { e.target.textContent = "📋 리포트 복사"; }, 2400);
         }
       }),
       el("button", {
@@ -1316,9 +1314,9 @@ function renderMemberResult(item) {
       class: "btn btn-warm btn-sm",
       text: "📋 내 결과 코드 복사",
       onClick: async (e) => {
-        await copyText(code);
-        e.target.textContent = "✅ 복사했어요 — 카톡에 붙여넣기";
-        setTimeout(() => { e.target.textContent = "📋 내 결과 코드 복사"; }, 2200);
+        const ok = await copyText(code);
+        e.target.textContent = ok ? "✅ 복사했어요 — 카톡에 붙여넣기" : "코드를 길게 눌러 복사해 주세요";
+        setTimeout(() => { e.target.textContent = "📋 내 결과 코드 복사"; }, 2600);
       }
     }),
     el("button", {
@@ -1729,9 +1727,9 @@ function renderReportStudio(item) {
       class: "btn btn-ghost btn-sm",
       text: "📋 복사",
       onClick: async (e) => {
-        await copyText(state.reportText);
-        e.target.textContent = "✅ 복사됨";
-        setTimeout(() => { e.target.textContent = "📋 복사"; }, 1800);
+        const ok = await copyText(state.reportText);
+        e.target.textContent = ok ? "✅ 복사됨" : "본문을 길게 눌러 복사해 주세요";
+        setTimeout(() => { e.target.textContent = "📋 복사"; }, 2400);
       }
     }));
     row.appendChild(el("button", {
