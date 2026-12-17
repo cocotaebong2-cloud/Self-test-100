@@ -1539,7 +1539,7 @@ function drawChapterCard(chapterKey, item, insights) {
 function renderTestFlow() {
   const wrap = el("div");
   if (state.testStep === "intro") {
-    const nameInput = el("input", { type: "text", placeholder: "예: 민수 (또는 이름/별명)" });
+    const nameInput = el("input", { type: "text", placeholder: "예: 파란고래, 별빛 (나만의 닉네임)" });
     nameInput.value = state.nickname;
     nameInput.addEventListener("input", (e) => { state.nickname = e.target.value; });
 
@@ -1556,7 +1556,11 @@ function renderTestFlow() {
     wrap.appendChild(el("div", { class: "card" }, [
       el("h2", { class: "card-title", text: "심리상담 pre-test 100" }),
       el("p", { class: "sub", text: "총 100문항 · 약 9~10분. 정답이 있는 검사가 아니니 평소 내 모습과 요즘 기분에 가장 가까운 쪽을 솔직하게 골라 주세요. 완료하면 결과지를 바로 볼 수 있어요." }),
-      el("div", { class: "field" }, [el("label", { text: "이름 또는 별명" }), nameInput]),
+      el("div", { class: "field" }, [
+        el("label", { text: "닉네임" }),
+        nameInput,
+        el("p", { class: "sub", style: "margin-top:6px;font-size:12px;", text: "개인정보가 필요하지 않아요. 본인만의 닉네임으로 검사하는 걸 추천해요." }),
+      ]),
       el("div", { class: "field" }, [el("label", { text: "연령대" }), ageRow]),
       el("button", {
         class: "btn btn-primary",
