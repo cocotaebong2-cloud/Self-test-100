@@ -1101,26 +1101,31 @@ function renderReport(item, isAdminView) {
     el("p", { class: "sub", text: `응답 일관성(신뢰도) ${scores.consistency ?? 85}% · 총 100문항 · 현재 버전(Ch.1~4) 전체 해석` })
   ]));
 
-  if (item.report_text && item.report_text.trim()) {
+  /* 참여자 화면에서는 전달된 리포트가 없으면 지금 점수로 상세 종합심리 리포트를 바로 만들어 보여 준다.
+     (어드민 화면은 기존처럼 전달·저장된 리포트만 표시) */
+  const reportText = item.report_text && item.report_text.trim()
+    ? item.report_text
+    : (!isAdminView ? makeReport(item) : "");
+  if (reportText) {
     const rcard = el("div", { class: "card report-card" }, [
       el("h3", { class: "card-title", text: "📘 상세 종합심리 리포트" }),
-      el("p", { class: "sub", text: `금동이마음톡톡센터에서 ${item.nickname}님의 결과를 바탕으로 정리한 총망라 리포트입니다 (${item.report_text.length.toLocaleString()}자).` }),
-      el("div", { class: "report-body", text: item.report_text })
+      el("p", { class: "sub", text: `금동이마음톡톡센터에서 ${item.nickname}님의 결과를 바탕으로 정리한 총망라 리포트입니다 (${reportText.length.toLocaleString()}자). 바로 읽고, 복사하거나 .txt 파일로 저장할 수 있어요.` }),
+      el("div", { class: "report-body", text: reportText })
     ]);
     const row = el("div", { class: "btn-row", style: "margin-top:12px;" }, [
       el("button", {
         class: "btn btn-ghost btn-sm",
-        text: "📋 리포트 복사",
+        text: "📋 리포트 본문 복사",
         onClick: async (e) => {
-          const ok = await copyText(item.report_text);
+          const ok = await copyText(reportText);
           e.target.textContent = ok ? "✅ 복사했어요" : "본문을 길게 눌러 복사해 주세요";
-          setTimeout(() => { e.target.textContent = "📋 리포트 복사"; }, 2400);
+          setTimeout(() => { e.target.textContent = "📋 리포트 본문 복사"; }, 2400);
         }
       }),
       el("button", {
         class: "btn btn-ghost btn-sm",
-        text: "💾 .txt 저장",
-        onClick: () => saveTextFile(`심리상담_pretest100_${item.nickname}_상세리포트.txt`, item.report_text)
+        text: "💾 .txt 다운로드",
+        onClick: () => saveTextFile(`심리상담_pretest100_${item.nickname}_상세리포트.txt`, reportText)
       })
     ]);
     rcard.appendChild(row);
@@ -1304,8 +1309,8 @@ function renderMemberResult(item) {
 
   const code = item.result_code || "";
   const card = el("div", { class: "card" }, [
-    el("h3", { class: "card-title", text: "💌 더 자세한 리포트 받기" }),
-    el("p", { class: "sub", text: "아래 결과 코드를 복사해 금동이마음톡톡센터로 카톡으로 보내 주세요. 금동이마음톡톡센터에서 5,000자 분량의 상세 종합심리 리포트(소통방법·우울·불안 이기는 방법 포함)를 만들어 보내 드립니다." }),
+    el("h3", { class: "card-title", text: "💌 내 결과 코드 (상담자 전달용)" }),
+    el("p", { class: "sub", text: "위 화면의 '상세 종합심리 리포트'는 검사를 마치면 바로 만들어져 표시됩니다. 아래 결과 코드를 복사해 금동이마음톡톡센터에 카톡으로 보내면 상담 자료로 함께 활용할 수 있어요." }),
     el("div", { class: "code-box", text: code }),
     el("p", { class: "notice", text: "복사 버튼이 동작하지 않는 화면이라면, 위 코드를 길게 눌러 선택한 뒤 복사해 주세요." })
   ]);
@@ -1555,7 +1560,7 @@ function renderTestFlow() {
 
     wrap.appendChild(el("div", { class: "card" }, [
       el("h2", { class: "card-title", text: "심리상담 pre-test 100" }),
-      el("p", { class: "sub", text: "총 100문항 · 약 9~10분. 정답이 있는 검사가 아니니 평소 내 모습과 요즘 기분에 가장 가까운 쪽을 솔직하게 골라 주세요. 완료하면 결과지를 바로 볼 수 있어요." }),
+      el("p", { class: "sub", text: "총 100문항 · 약 9~10분. 정답이 있는 검사가 아니니 평소 내 모습과 요즘 기분에 가장 가까운 쪽을 솔직하게 골라 주세요. 완료하면 결과지와 상세 종합심리 리포트를 바로 볼 수 있어요." }),
       el("div", { class: "field" }, [
         el("label", { text: "닉네임" }),
         nameInput,
@@ -1627,7 +1632,7 @@ function renderTestFlow() {
     const code = state.mySubmission ? state.mySubmission.result_code : "";
     wrap.appendChild(el("div", { class: "card" }, [
       el("h2", { class: "card-title", text: "🎉 검사가 완료되었어요!" }),
-      el("p", { class: "sub", text: "아래 결과 코드를 복사해 금동이마음톡톡센터로 보내 주세요. 더 자세한 5,000자 종합 리포트를 받을 수 있어요." }),
+      el("p", { class: "sub", text: "결과 화면에서 결과지와 상세 종합심리 리포트를 바로 볼 수 있어요. 아래 결과 코드는 상담자에게 전달할 때 복사해 보내 주세요." }),
       el("div", { class: "code-box", text: code })
     ]));
     return wrap;
@@ -1854,7 +1859,7 @@ function renderAdmin() {
   /* 참여자 목록 */
   const listCard = el("div", { class: "card" }, [
     el("h2", { class: "card-title", text: `🗂 피클 참여자 결과함 (${state.submissions.length})` }),
-    el("p", { class: "sub", text: "이 목록은 비비킴님 화면에만 보입니다. 참여자에게는 자기 결과만 보여요." })
+    el("p", { class: "sub", text: "이 목록은 비비킴님 화면에만 보입니다. 참여자는 검사 직후 자기 상세 리포트를 바로 보고, 여기서는 전달·보관용 리포트를 관리합니다." })
   ]);
   if (!state.submissions.length) {
     listCard.appendChild(el("p", { class: "sub", text: "아직 앱으로 들어온 참여자가 없습니다. 웹(카톡 링크) 참여자는 아래 '결과 코드 해석'에서 코드로 불러올 수 있어요." }));
