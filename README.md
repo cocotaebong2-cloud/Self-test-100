@@ -13,6 +13,12 @@
 - 다른 사람의 이름이나 결과, 어드민 버튼은 보이지 않습니다.
 - 화면 아래에서 자기 결과 코드(`GM5-…`)를 복사해 선생님께 카톡으로 보낼 수 있습니다(상담 자료용, 선택). 코드에는 응답 100개가 담겨 있어, 선생님이 코드만으로 전체 점수를 복원해 상세 리포트를 만들 수 있습니다.
 
+## 웹 참여자 결과 → Notion 자동 아카이브 (Vercel API)
+
+- `api/submit.js` — Vercel Serverless Function (외부 패키지 없이 Node 내장 `fetch`만 사용). `POST`로 받은 `{ nickname, age_group, result_code, summary, report_text, created_at }`를 Notion DB `📋 웹 참여자 결과 아카이브`(`43ae2979-2e16-8105-a237-f0e0ffd689a2`)에 한 행으로 저장합니다. `report_text`는 1,900자 단위 paragraph 블록(최대 100개)으로 페이지 본문에 들어갑니다. CORS(`OPTIONS` → 204) 지원.
+- 필요한 환경 변수(Vercel): `NOTION_TOKEN`(필수), `NOTION_DATABASE_ID`(선택, 비우면 위 기본 DB id 사용).
+- `index.html` 상단의 `const NOTION_WEBHOOK_URL = "";` 에 Vercel 주소(예: `https://<프로젝트>.vercel.app/api/submit`)를 넣으면, 웹(정적) 참여자가 검사를 마칠 때 백그라운드로 결과가 전송됩니다. 비어 있으면 아무 데도 보내지 않습니다(어드민 `?admin=bibi`의 검사지 풀기 제출은 제외).
+
 ## 문항·개인정보
 
 - 응답은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다. 결과 코드는 응답을 압축해 담은 문자열이며, 받은 사람만 해석할 수 있습니다.

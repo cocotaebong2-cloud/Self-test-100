@@ -530,6 +530,9 @@ const LIKERT_LABELS = [
    심리상담 pre-test 100 — 참여자 즉시 결과 열람 + 내 화면(어드민)
    ========================================================= */
 const STATIC_ONLY = true;
+// 웹(정적 모드) 참여자 결과를 Notion DB로 중계 저장하는 Vercel API 주소.
+// 예: "https://<프로젝트>.vercel.app/api/submit" — 비어 있으면 전송하지 않습니다.
+const NOTION_WEBHOOK_URL = "";
 
 const state = {
   role: "member",
@@ -1657,6 +1660,26 @@ function submitQuiz() {
   if (isAdmin()) state.view = "admin";
   window.scrollTo(0, 0);
   render();
+
+  /* 웹(정적 모드) 참여자 결과를 Notion 아카이브로 백그라운드 전송 (URL이 설정된 경우에만, 어드민 테스트 제외) */
+  if (STATIC_ONLY && NOTION_WEBHOOK_URL && !isAdmin()) {
+    try {
+      const reportText = makeReport(local);
+      const summary = `MBTI ${scores.mbti} · 상태불안 ${scores.stai.state}% · 특성불안 ${scores.stai.trait}% · 우울 ${scores.depression}% · 응답 일관성 ${scores.consistency}% · 상세 리포트 ${reportText.length.toLocaleString()}자`;
+      fetch(NOTION_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nickname: local.nickname,
+          age_group: local.age_group,
+          result_code: resultCode,
+          summary,
+          report_text: reportText,
+          created_at: new Date().toISOString()
+        })
+      }).catch(() => {});
+    } catch (e) {}
+  }
 
   if (state.hasBackend) {
     fetch("api/submit", {
