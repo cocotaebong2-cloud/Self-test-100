@@ -370,6 +370,13 @@
     margin-top: 10px;
   }
   .hidden { display: none !important; }
+  .result-actions-card { padding: 12px 13px; margin-bottom: 14px; }
+  .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .result-actions .btn { width: 100%; padding: 13px 8px; font-size: 14px; white-space: nowrap; }
+  .result-action-status { margin: 8px 2px 0; font-size: 12.5px; color: var(--muted); text-align: center; word-break: keep-all; }
+  @media (max-width: 330px) {
+    .result-actions { grid-template-columns: 1fr; }
+  }
 
   .report-card { border: 1.5px solid var(--accent); }
   .report-body {
@@ -1128,6 +1135,151 @@ function restoreFromResultLink(rawCode) {
   }
 }
 
+/* ---------- 최근 결과 자동 저장(localStorage) — 같은 주소로 다시 들어오면 결과 복원 ----------
+   두 웹 테스트가 같은 origin(cocotaebong2-cloud.github.io)을 쓰므로 테스트 전용 키를 쓴다. */
+const LAST_RESULT_KEY = "gm_pretest100_last_code_v1";
+
+function lastResultStorage() {
+  try {
+    if (typeof window === "undefined") return null;
+    return window.localStorage || null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function saveLastResultCode(code) {
+  if (!STATIC_ONLY || !code) return;
+  try {
+    const ls = lastResultStorage();
+    if (ls) ls.setItem(LAST_RESULT_KEY, JSON.stringify({ v: 1, code: String(code), savedAt: Date.now() }));
+  } catch (e) {}
+}
+
+function clearLastResultCode() {
+  try {
+    const ls = lastResultStorage();
+    if (ls) ls.removeItem(LAST_RESULT_KEY);
+  } catch (e) {}
+}
+
+function readLastResultCode() {
+  try {
+    const ls = lastResultStorage();
+    if (!ls) return "";
+    const raw = ls.getItem(LAST_RESULT_KEY);
+    if (raw === null || raw === undefined) return "";
+    let code = String(raw);
+    if (code === "") {
+      clearLastResultCode();
+      return "";
+    }
+    if (code.charAt(0) === "{") {
+      const obj = JSON.parse(code);
+      code = obj && typeof obj.code === "string" ? obj.code : "";
+    }
+    return code;
+  } catch (e) {
+    clearLastResultCode();
+    return "";
+  }
+}
+
+/* 저장해 둔 내 최근 결과를 원래 URL 재접속 시 복원. 손상/디코딩 실패 시 키를 정리하고 false. */
+function restoreFromSavedResult() {
+  if (!STATIC_ONLY) return false;
+  const savedCode = readLastResultCode();
+  if (!savedCode) return false;
+  try {
+    const item = decodeResultCode(savedCode);
+    if (!item.result_code || item.result_code.indexOf("GM5-") !== 0) {
+      clearLastResultCode();
+      return false;
+    }
+    state.mySubmission = item;
+    state.testStep = "done";
+    state.fromResultLink = true;   /* 참여자 전용 화면 가드(어드민·타인 목록 비노출) 재사용 */
+    state.webAdmin = false;
+    state.role = "member";
+    state.submissions = [];
+    return true;
+  } catch (e) {
+    clearLastResultCode();
+    return false;
+  }
+}
+
+/* 결과 화면 맨 위: 다시 검사하기 — 저장값(내 결과일 때만) 삭제 + ?r= 제거 + 시작 화면 */
+function resetToNewTest(currentItem) {
+  const saved = readLastResultCode();
+  const cur = (currentItem && currentItem.result_code) || (state.mySubmission && state.mySubmission.result_code) || "";
+  /* 친구가 보낸 ?r= 링크를 보던 중이라면 내 기기에 저장된 내 결과는 지우지 않는다 */
+  if (!saved || !cur || saved === cur) clearLastResultCode();
+  state.mySubmission = null;
+  state.fromResultLink = false;
+  state.testStep = "intro";
+  state.qIdx = 0;
+  state.answers = Array(QUESTIONS.length).fill(null);
+  if (!isAdmin()) clearResultLinkParam();
+  window.scrollTo(0, 0);
+  render();
+}
+
+/* 결과 공유하기 — 모바일 공유 시트(navigator.share) 우선, 미지원/취소 외 실패 시 클립보드 복사 */
+async function shareResultCode(item, showStatus) {
+  const code = (item && item.result_code) || "";
+  if (!code) return false;
+  const url = buildResultLink(code);
+  const payload = {
+    title: "심리상담 pre-test 100 결과",
+    text: "금동이마음톡톡센터 '심리상담 pre-test 100' 결과예요. 링크를 누르면 결과를 다시 볼 수 있어요.",
+    url: url
+  };
+  if (typeof navigator !== "undefined" && navigator.share && typeof navigator.share === "function") {
+    try {
+      await navigator.share(payload);
+      if (showStatus) showStatus("공유했어요.");
+      return true;
+    } catch (err) {
+      if (err && (err.name === "AbortError" || err.message === "AbortError")) return false;
+      /* 그 외 실패는 아래 클립보드 복사로 폴백 */
+    }
+  }
+  const ok = await copyResultLink(url);
+  if (showStatus) {
+    showStatus(ok ? "✅ 결과 링크를 복사했어요 — 카톡에 붙여넣기" : "복사가 안 되면 결과 링크를 길게 눌러 복사해 주세요");
+  }
+  return ok;
+}
+
+/* 결과 화면 맨 위(첫 스크롤)에 보이는 버튼 2개: 다시 검사하기 · 결과 공유하기 */
+function makeResultActions(item) {
+  const status = el("p", { class: "result-action-status", text: "" });
+  status.style.display = "none";
+  let tid = null;
+  const showStatus = (msg) => {
+    status.textContent = msg;
+    status.style.display = "block";
+    if (tid && typeof clearTimeout === "function") clearTimeout(tid);
+    tid = setTimeout(() => { status.textContent = ""; status.style.display = "none"; }, 3400);
+  };
+  return el("div", { class: "card result-actions-card" }, [
+    el("div", { class: "result-actions" }, [
+      el("button", {
+        class: "btn btn-ghost",
+        text: "🔄 다시 검사하기",
+        onClick: () => resetToNewTest(item)
+      }),
+      el("button", {
+        class: "btn btn-primary",
+        text: "📤 결과 공유하기",
+        onClick: async () => { await shareResultCode(item, showStatus); }
+      })
+    ]),
+    status
+  ]);
+}
+
 async function copyResultLink(text) {
   try {
     if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
@@ -1392,6 +1544,8 @@ function renderReport(item, isAdminView) {
 /* 참여자용: 결과지 + 결과 코드 안내 */
 function renderMemberResult(item) {
   const wrap = el("div");
+  /* 결과 화면 맨 위: 다시 검사하기 · 결과 공유하기 */
+  wrap.appendChild(makeResultActions(item));
   wrap.appendChild(renderReport(item, false));
 
   const code = item.result_code || "";
@@ -1414,15 +1568,7 @@ function renderMemberResult(item) {
     el("button", {
       class: "btn btn-ghost btn-sm",
       text: "🔄 처음부터 다시 검사",
-      onClick: () => {
-        state.mySubmission = null;
-        state.fromResultLink = false;
-        state.testStep = "intro";
-        state.qIdx = 0;
-        state.answers = Array(QUESTIONS.length).fill(null);
-        clearResultLinkParam();
-        render();
-      }
+      onClick: () => resetToNewTest(item)
     })
   ]);
   card.appendChild(row);
@@ -1756,8 +1902,11 @@ function submitQuiz() {
   state.mySubmission = local;
   state.testStep = "done";
   if (isAdmin()) state.view = "admin";
-  /* 참여자 검사 완료 시 주소창에 결과 링크(?r=)를 반영해 새로고침해도 결과가 유지되게 한다. (어드민 화면은 기존 주소 유지) */
-  if (!isAdmin()) setResultLinkParam(resultCode);
+  /* 참여자 검사 완료 시 주소창에 결과 링크(?r=)를 반영하고, 같은 주소로 다시 들어오면 결과가 바로 보이도록 최근 결과 코드를 저장한다. (어드민 화면은 기존 주소 유지) */
+  if (!isAdmin()) {
+    setResultLinkParam(resultCode);
+    saveLastResultCode(resultCode);
+  }
   window.scrollTo(0, 0);
   render();
 
@@ -2107,6 +2256,9 @@ async function loadSession(silent) {
     const restored = r ? restoreFromResultLink(r) : false;
     /* 유효한 ?r= 결과 링크로 복원한 경우에는 어드민 파라미터가 함께 있어도 참여자 화면만 보여 준다 */
     if (!restored && params.get("admin") === "bibi") state.webAdmin = true;
+    /* 파라미터 없는 원래 URL 재접속: 저장해 둔 내 최근 결과가 있으면 결과 화면을 바로 복원.
+       ?r= 가 있는데 깨진 코드면 시작 화면으로 두고, ?admin=bibi 어드민 접속에서는 참여자 결과를 띄우지 않는다. */
+    else if (!r && !restored) restoreFromSavedResult();
   } catch (e) {}
   if (!state.webAdmin) state.view = "admin";
 
